@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandr Minh — коммуникационный дизайнер</title>
+<script>
+  // тема до отрисовки, чтобы страница не мигала
+  try { if (localStorage.getItem('v2-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="site.css">
+<script src="../../assets/js/i18n.js"></script>
+</head>
+<body>
+<main class="page">
+
+  <!-- Колонка «кто я»: портрет и роль, описание, три факта, CV и Telegram; внизу тема и язык -->
+  <aside class="side">
+    <div class="id">
+      <div class="portrait">
+        <picture>
+          <source srcset="../../assets/img/home/portrait-cutout.avif" type="image/avif">
+          <img src="../../assets/img/home/portrait-cutout.webp" alt="Alexandr Minh" width="1030" height="1050">
+        </picture>
+      </div>
+      <p class="id-text">
+        <span class="id-name" data-i18n="v2.name">Alexandr_minh</span>
+        <span class="id-role" data-lede="role"><span class="home-role">Коммуникационный<br>дизайнер.</span></span>
+        <span class="id-geo" data-i18n="v2.geo">51.5072°&nbsp;N,<br>0.1276°&nbsp;W</span>
+      </p>
+    </div>
+
+    <p class="bio" data-lede="bio"><span class="home-mute">6&nbsp;лет в&nbsp;профессии.<br>Вёл </span>B2C и&nbsp;B2B<span class="home-mute"> проекты в&nbsp;медиа <span class="nowrap">и&nbsp;бренд-коммуникациях</span> целиком: от&nbsp;концепции до&nbsp;выпуска</span></p>
+
+    <ul class="wins">
+      <li><span data-i18n="wins.ria">Пересобрал<br>визуал-систему</span><span class="wins-sub" data-i18n="wins.ria.sub">РИА Новости</span></li>
+      <li><span data-i18n="wins.ok">Привёл 12К<br>подписчиков</span><span class="wins-sub" data-i18n="wins.ok.sub">без платного<br>продвижения</span></li>
+      <li><span data-i18n="wins.sword">Запустил<br>стритвир-бренд</span><span class="wins-sub" data-i18n="wins.sword.sub">для москвичей</span></li>
+    </ul>
+
+    <div class="bar">
+      <nav class="actions">
+        <a class="br" id="cv" href="../../assets/cv/alexandr-minh-cv-ru.pdf" target="_blank" rel="noopener"><span class="lb">[</span><span data-i18n="resume.title">CV</span><span class="rb">]</span></a>
+        <a class="br" href="https://t.me/minh_work" target="_blank" rel="noopener" aria-label="Telegram"><span class="lb">[</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 11.8 23 2.9 20 21.2 10.3 13.9Z"/><path d="m10.3 13.9 6-4.6"/></svg><span class="rb">]</span></a>
+      </nav>
+      <div class="util">
+        <button class="br" id="theme" type="button" data-i18n-aria="v2.theme" aria-label="Сменить тему"><span class="lb">[</span>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
+          <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="rb">]</span></button>
+        <button class="br" id="lang" type="button" data-i18n-aria="v2.lang" aria-label="Переключить на английский"><span class="lb">[</span><span id="lang-code">RU</span><span class="rb">]</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Лента: карточки одного устройства, ролик в своей пропорции. Ведут на кейсы основного сайта -->
+  <section class="feed">
+
+    <a class="card" href="https://alexandrminh.com/case-ria.html">
+      <div class="card-media">
+        <video src="../../assets/img/home/card-ria.mp4" poster="../../assets/img/home/posters/card-ria.jpg" width="926" height="994" muted loop playsinline preload="metadata"></video>
+        <div class="card-tags"><span data-i18n="v2.tag">[Project]</span><span data-i18n="v2.tap">Tap</span></div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <h2 class="card-title" data-i18n="card.ria.title">Новая <span class="nowrap">визуал-система</span> РИА Новости</h2>
+          <p class="card-sub" data-i18n="card.ria.client">РИА Новости</p>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 38 31.35" aria-hidden="true"><path data-lb d="M9.77 1.3 H1.3 V30.05 H9.77"/><path d="M28.23 1.3 H36.7 V30.05 H28.23"/><g data-rot><path d="M11.58 23.1 L26.42 8.25"/><path d="M11.58 8.25 H26.42 V23.1"/></g></svg>
+      </div>
+    </a>
+
+    <a class="card" href="https://alexandrminh.com/case-rossiya.html">
+      <div class="card-media">
+        <video src="../../assets/img/home/card-rossiya.mp4" poster="../../assets/img/home/posters/card-rossiya.jpg" width="1512" height="1620" muted loop playsinline preload="metadata"></video>
+        <div class="card-tags"><span data-i18n="v2.tag">[Project]</span><span data-i18n="v2.tap">Tap</span></div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <h2 class="card-title" data-i18n="card.russia.title">Это Россия, детка!</h2>
+          <p class="card-sub" data-i18n="card.russia.client">РИА Новости × Одноклассники</p>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 38 31.35" aria-hidden="true"><path data-lb d="M9.77 1.3 H1.3 V30.05 H9.77"/><path d="M28.23 1.3 H36.7 V30.05 H28.23"/><g data-rot><path d="M11.58 23.1 L26.42 8.25"/><path d="M11.58 8.25 H26.42 V23.1"/></g></svg>
+      </div>
+    </a>
+
+    <a class="card" href="https://alexandrminh.com/case-nadir.html">
+      <div class="card-media">
+        <video src="../../assets/img/home/card-nadir.mp4" poster="../../assets/img/home/posters/card-nadir.jpg" width="1080" height="1080" muted loop playsinline preload="metadata"></video>
+        <div class="card-tags"><span data-i18n="v2.tag">[Project]</span><span data-i18n="v2.tap">Tap</span></div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <h2 class="card-title" data-i18n="card.nadir.title">Nadir Watches,<br>ролик дайверской линейки</h2>
+          <p class="card-sub" data-i18n="card.nadir.client">Часовой бренд</p>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 38 31.35" aria-hidden="true"><path data-lb d="M9.77 1.3 H1.3 V30.05 H9.77"/><path d="M28.23 1.3 H36.7 V30.05 H28.23"/><g data-rot><path d="M11.58 23.1 L26.42 8.25"/><path d="M11.58 8.25 H26.42 V23.1"/></g></svg>
+      </div>
+    </a>
+
+    <a class="card" href="https://alexandrminh.com/case-mosmech.html">
+      <div class="card-media">
+        <video src="../../assets/img/home/card-mosmech.mp4" poster="../../assets/img/home/posters/card-mosmech.jpg" width="1280" height="432" muted loop playsinline preload="metadata"></video>
+        <div class="card-tags"><span data-i18n="v2.tag">[Project]</span><span data-i18n="v2.tap">Tap</span></div>
+      </div>
+      <div class="card-meta">
+        <div>
+          <h2 class="card-title" data-i18n="card.sword.title">Московский меч,<br>столичный андеграунд бренд</h2>
+          <p class="card-sub" data-i18n="card.sword.client">Стритвир</p>
+        </div>
+        <svg class="card-arrow" viewBox="0 0 38 31.35" aria-hidden="true"><path data-lb d="M9.77 1.3 H1.3 V30.05 H9.77"/><path d="M28.23 1.3 H36.7 V30.05 H28.23"/><g data-rot><path d="M11.58 23.1 L26.42 8.25"/><path d="M11.58 8.25 H26.42 V23.1"/></g></svg>
+      </div>
+    </a>
+
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

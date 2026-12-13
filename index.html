@@ -1,16 +1,141 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-title-key="title.index">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alexandr Minh — портфолио, вторая версия</title>
-<link rel="stylesheet" href="assets/css/base.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">   <!-- вторая версия на vercel.app: в поиске не спорит с alexandrminh.com; снять при переезде на основной домен -->
+<meta name="theme-color" content="#F2F2F7">
+<title>Alexandr Minh — коммуникационный дизайнер</title>
+<script>
+  // тема до отрисовки: выбор пользователя, иначе — как в системе
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('v2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/ios.css">
 <script src="assets/js/i18n.js"></script>
 </head>
-<body>
+<body class="home">
 
-<!-- Пустой каркас. Тексты — window.I18N.ru / .en из assets/js/i18n.js,
-     медиа — assets/img/, шрифты подключены в assets/css/base.css. -->
+<!-- значки: свои, нарисованы под системные (одна толщина линии, скругления) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.6 10.9 20.4 3.2c.7-.3 1.4.4 1.1 1.1l-7.7 17.8c-.3.8-1.4.7-1.6-.1l-1.8-6.6-6.6-1.8c-.8-.2-.9-1.3-.2-1.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></g></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20.3 3.3 3.8 10.1c-.8.3-.7 1.5.1 1.7l6.5 1.8 1.8 6.5c.2.8 1.4.9 1.7.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.7A8.6 8.6 0 0 1 9.3 3.8a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16.5 5-5 3.5 3.5L20 7.5"/><path d="M15 7.5h5v5"/></g></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.6 3.4 3.9 5.6 2.5 10.4l3.4 1.2v8.9h12.2v-8.9l3.4-1.2-1.4-4.8-4.7-2.2c-.6 1.6-1.8 2.6-3.4 2.6S9.2 5 8.6 3.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-dprofile" viewBox="-6 -6 52 52"><path fill="currentColor" fill-rule="evenodd" d="M28.33 3.45l8.22 8.22c4.6 4.6 4.6 12.06 0 16.66l-8.22 8.22c-4.6 4.6-12.06 4.6-16.66 0l-8.22-8.22c-4.6-4.6-4.6-12.06 0-16.66l8.22-8.22c4.6-4.6 12.06-4.6 16.66 0ZM5.5 24.79v-9.58c0-5.36 4.35-9.71 9.71-9.71h9.58c5.36 0 9.71 4.35 9.71 9.71v9.58c0 5.36-4.35 9.71-9.71 9.71h-9.58c-5.36 0-9.71-4.35-9.71-9.71Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4.5" y="9.5" width="3.2" height="10" rx=".6"/><circle cx="6.1" cy="5.9" r="1.9"/><path d="M10.5 9.5h3v1.6c.7-1.1 1.9-1.9 3.5-1.9 2.6 0 3.5 1.7 3.5 4.4v5.9h-3.2v-5.2c0-1.3-.4-2.2-1.7-2.2s-2 .9-2 2.3v5.1h-3.1Z"/></g></symbol>
+</svg>
 
+<!-- панель на телефоне: имя появляется, когда большое ушло вверх -->
+<header class="navbar">
+  <span class="navbar-title" data-i18n="v2.name">Alexandr Minh</span>
+  <div class="nav-actions">
+    <button class="icon-btn glass" type="button" data-theme-toggle data-i18n-aria="v2.theme" aria-label="Сменить тему"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="icon-btn glass" type="button" data-lang-toggle data-i18n-aria="v2.lang" aria-label="Переключить на английский"><span data-lang-code>RU</span></button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- колонка «кто я»: карточка контакта, три факта, тема и язык -->
+  <aside class="sidebar">
+    <section class="profile">
+      <div class="profile-top">
+        <div class="avatar">
+          <img src="assets/img/home/avatar.webp" alt="Alexandr Minh" width="400" height="400">
+        </div>
+        <div>
+          <h1 class="profile-name" data-i18n="v2.name" data-title-src>Alexandr Minh</h1>
+          <p class="profile-role" data-lede="role">Коммуникационный дизайнер</p>
+          <p class="profile-geo"><svg aria-hidden="true"><use href="#i-loc"/></svg><span data-i18n="v2.geo">51.5072°&nbsp;N,<br>0.1276°&nbsp;W</span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-fill" href="https://t.me/minh_work" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-plane"/></svg><span data-i18n="foot.talk">Написать</span></a>
+        <a class="btn btn-gray" href="assets/cv/alexandr-minh-cv-ru.pdf" data-cv target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="resume.title">CV</span></a>
+      </div>
+      <p class="bio" data-lede="bio"><span class="home-mute">6&nbsp;лет в&nbsp;профессии. Вёл </span>B2C и&nbsp;B2B<span class="home-mute"> проекты в&nbsp;медиа и&nbsp;бренд-коммуникациях целиком: от&nbsp;концепции до&nbsp;выпуска</span></p>
+    </section>
+
+    <ul class="wins">
+      <li><a class="win" href="case-ria.html"><span class="win-kv" aria-hidden="true" style="background-image: url(assets/img/shared/row-ria-system.webp)"></span><span class="win-big" data-i18n="wins.ria.num">1&nbsp;750</span><span class="win-txt" data-i18n="wins.ria.cap">сотрудников в&nbsp;моей визуал-системе РИА</span></a></li>
+      <li><a class="win" href="case-rossiya.html"><span class="win-kv" aria-hidden="true" style="background-image: url(assets/img/home/posters/card-rossiya.jpg); background-position: 50% 30%"></span><span class="win-big" data-i18n="wins.ok.num">12К+</span><span class="win-txt" data-i18n="wins.ok.cap">подписчиков без&nbsp;платной рекламы</span></a></li>
+      <li><a class="win" href="case-mosmech.html"><span class="win-kv" aria-hidden="true" style="background-image: url(assets/img/home/posters/card-mosmech.jpg); background-position: 45% 50%"></span><span class="win-big" data-i18n="wins.sword.num">212</span><span class="win-txt" data-i18n="wins.sword.cap">вещей продал мой бренд</span></a></li>
+    </ul>
+
+    <!-- тема: солнце — переключатель — луна; язык — сегменты -->
+    <div class="group controls">
+      <div class="row toolbar">
+        <span class="theme-pick"><svg class="tp-sun" aria-hidden="true"><use href="#i-sun"/></svg><button class="switch" type="button" role="switch" aria-checked="false" data-theme-toggle data-i18n-aria="v2.theme" aria-label="Сменить тему"></button><svg class="tp-moon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+        <span class="segmented" data-lang-seg data-on="0"><span class="seg-thumb" aria-hidden="true"></span><button type="button" data-set-lang="ru" lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- лента проектов: карточки как истории App Store -->
+  <main class="feed" id="projects">
+    <h2 class="sr-only" data-i18n="menu.projects">Проекты</h2><!-- заголовок виден только экранным чтецам: по ленте и так понятно -->
+
+
+    <a class="card" href="case-ria.html">
+      <span class="card-media" style="--pos: 50% 0%; --zoom: 1.005; --origin: 0 0"><video src="assets/img/home/card-ria.mp4" poster="assets/img/home/posters/card-ria.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="card.ria.title">Новая <span class="nowrap">визуал-система</span> РИА Новости</span></span><span class="card-sub" data-i18n="card.ria.one">Пересобрал фирменный паттерн в&nbsp;визуальную систему РИА Новости&nbsp;— ей&nbsp;пользуются до&nbsp;1&nbsp;750 сотрудников</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-rossiya.html">
+      <span class="card-media"><video src="assets/img/case-rossiya/hero-bear.mp4" poster="assets/img/case-rossiya/posters/hero-bear.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="card.russia.title">Это Россия, детка!</span></span><span class="card-sub" data-i18n="card.russia.one">Разработал полный цикл тревел-проекта и&nbsp;привёл 12К+ подписчиков в&nbsp;группу РИА Новости в&nbsp;«Одноклассниках»</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-vk.html">
+      <span class="card-media"><video src="assets/img/case-vk/hero-crowd.mp4" poster="assets/img/case-vk/posters/hero-crowd.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="case3.lede">РИА Новости. Motion-пакет для ВКонтакте</span></span><span class="card-sub" data-i18n="card.vk.one">За&nbsp;9&nbsp;дней собрал 15&nbsp;роликов и&nbsp;15&nbsp;баннеров&nbsp;— кампания привела 16К+ подписчиков по&nbsp;~80&nbsp;₽</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-mosmech.html">
+      <span class="card-media" style="--pos: 72% 50%"><video src="assets/img/home/card-mosmech.mp4" poster="assets/img/home/posters/card-mosmech.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="case4.lede">Московский меч, столичный андеграунд бренд</span></span><span class="card-sub" data-i18n="card.sword.one">Основал стритвир-бренд про Москву: 212&nbsp;проданных вещей и&nbsp;1&nbsp;500+ подписчиков в&nbsp;Telegram</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-nadir.html">
+      <span class="card-media"><video src="assets/img/shared/row-nadir.mp4" poster="assets/img/shared/row-nadir.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="card.nadir.title">Nadir Watches, ролик дайверской линейки</span></span><span class="card-sub" data-i18n="card.nadir.one">В&nbsp;одиночку сделал 28-секундный CGI-ролик к&nbsp;запуску дайверской линейки&nbsp;— от&nbsp;идеи до&nbsp;монтажа</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-geometrium.html">
+      <span class="card-media" style="--zoom: 1.34"><video src="assets/img/shared/row-geometrium.mp4" poster="assets/img/shared/row-geometrium.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="project.geometrium.title">Geometrium, контент для LED-пилона на&nbsp;АРХ Москва 2024</span></span><span class="card-sub" data-i18n="card.geometrium.one">За&nbsp;2&nbsp;дня собрал ролик для&nbsp;LED-пилона на&nbsp;АРХ Москва&nbsp;— он&nbsp;работал все 4&nbsp;дня выставки</span></span></span></span>
+    </a>
+
+    <a class="card" href="case-banners.html">
+      <span class="card-media"><video src="assets/img/home/card-banners.mp4" poster="assets/img/home/posters/card-banners.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="card-over"><span class="card-text"><span class="card-title"><span data-i18n="project.banners.title">РИА Новости, баннеры и&nbsp;креативы</span></span><span class="card-sub" data-i18n="card.banners.one">Баннеры и&nbsp;креативы для&nbsp;11&nbsp;проектов РИА Новости и&nbsp;партнёров: ВТБ, Сбер, Альфа-Банк и&nbsp;других</span></span></span></span>
+    </a>
+
+    <!-- конец ленты: карточка «Контакты» (выбрал автор 13.12.2026); подпись фоном — одним силуэтом -->
+    <section class="outro" id="contact">
+      <div class="outro-card">
+        <span class="outro-sign" aria-hidden="true">Alexandr Minh</span>
+        <span class="outro-label" data-i18n="nav.contacts">Контакты</span>
+        <h2 class="outro-title" data-i18n="end.title">Дошли до&nbsp;конца? Значит, пора&nbsp;познакомиться.</h2>
+        <p class="outro-sub" data-i18n="end.lede">Есть проект, идея или&nbsp;просто вопрос&nbsp;— пишите, всегда на&nbsp;связи.</p>
+        <div class="end-pills">
+          <a class="btn btn-fill end-pill" href="https://t.me/minh_work" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Telegram</span></a>
+          <a class="btn btn-gray end-pill" href="mailto:alexandrminh@yandex.ru"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>alexandrminh@yandex.ru</span></a>
+          <a class="btn btn-gray end-pill" href="assets/cv/alexandr-minh-cv-ru.pdf" target="_blank" rel="noopener" data-cv><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="resume.title">CV</span></a>
+          <a class="end-round" href="https://dprofile.ru/alexandr_minh" target="_blank" rel="noopener" aria-label="Dprofile"><svg aria-hidden="true"><use href="#i-dprofile"/></svg></a>
+          <a class="end-round" href="https://www.instagram.com/alexandr_minh?stkn=ODU0OWRyNWN0ZDd2&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-camera"/></svg></a>
+          <a class="end-round" href="https://www.linkedin.com/in/alexandr-minh-91b0113b8/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+        </div>
+      </div>
+      <p class="outro-copy">©2026 Alexandr Minh</p>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/ios.js"></script>
 </body>
 </html>

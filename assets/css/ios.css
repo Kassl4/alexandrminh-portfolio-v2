@@ -1,0 +1,666 @@
+/* ==================================================================
+   portfolio-2 · iOS-система (13.12.2026)
+   Шрифт, цвета, материалы и компоненты для главной и кейсов.
+   Цвета — системные цвета iOS (светлая и тёмная тема), шкала — Dynamic Type.
+   Всё, что меняется от темы, — переменные в :root и [data-theme="dark"].
+   ================================================================== */
+
+/* --- шрифты ---
+   На устройствах Apple — системный San Francisco (-apple-system).
+   Везде ещё — Inter (OFL), ближайший к нему по рисунку: 400 и 700, 600 берётся из 700.
+   Druk Cyr — только для плашек-надписей в кейсе «Московского меча». */
+@font-face { font-family: "Inter V2"; src: url("../fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter V2"; src: url("../fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Druk Cyr"; src: url("../fonts/DrukCyr-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap; }
+/* имя на главной — граффити-шрифт Urban Starblues (Prioritype), по просьбе автора 13.12.2026.
+   Файл — ДЕМОВЕРСИЯ из системы автора; перед публикацией нужна полная лицензия */
+@font-face { font-family: "Urban Starblues"; src: url("../fonts/UrbanStarblues-Demo.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter V2", "Segoe UI", system-ui, sans-serif;
+
+  /* цвета iOS, светлая тема */
+  --bg: #F2F2F7;                 /* systemGroupedBackground */
+  --bg-elev: #FFFFFF;            /* secondarySystemGroupedBackground: карточки, списки */
+  --bg-article: #FFFFFF;         /* systemBackground: фон кейса */
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, .6);
+  --label-3: rgba(60, 60, 67, .3);
+  --sep: rgba(60, 60, 67, .29);
+  --fill: rgba(120, 120, 128, .2);
+  --fill-2: rgba(120, 120, 128, .16);
+  --fill-3: rgba(118, 118, 128, .12);
+  --tint: #007AFF;               /* systemBlue */
+  --on-tint: #FFFFFF;
+  --portrait: #F2F2F2;           /* светлый круг под аватаркой — в обеих темах */
+  --glass: rgba(255, 255, 255, .7);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --bar: rgba(249, 249, 249, .78);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07);
+  --shadow-glass: 0 1px 1px rgba(0, 0, 0, .04), 0 6px 18px rgba(0, 0, 0, .1);
+
+  /* иконки списков — системные цвета iOS */
+  --i-blue: #007AFF; --i-orange: #FF9500; --i-indigo: #5856D6; --i-red: #FF3B30;
+  --i-gray: #8E8E93; --i-pink: #FF2D55; --i-teal: #30B0C7; --i-green: #34C759;
+
+  /* радиусы — сдержанные (13.12.2026): карточка, группа списка, медиа, кнопка, мелкий контрол, иконка */
+  --r-card: 16px;
+  --r-group: 12px;
+  --r-media: 10px;
+  --r-btn: 12px;
+  --r-ctl: 8px;
+  --r-icon: 7px;
+
+  /* сетка */
+  --side: 360px;
+  --feed: 760px;
+  --gap: 40px;
+  --pad: 24px;
+  --text: 720px;      /* колонка текста в кейсе */
+  --media: 1080px;    /* колонка медиа в кейсе */
+
+  --ease: cubic-bezier(.32, .72, 0, 1);   /* «пружина» iOS без отскока */
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-elev: #1C1C1E;
+  --bg-article: #000000;
+  --label: #FFFFFF;
+  --label-2: rgba(235, 235, 245, .6);
+  --label-3: rgba(235, 235, 245, .3);
+  --sep: rgba(84, 84, 88, .6);
+  --fill: rgba(120, 120, 128, .36);
+  --fill-2: rgba(120, 120, 128, .32);
+  --fill-3: rgba(118, 118, 128, .24);
+  --tint: #0A84FF;
+  --portrait: #F2F2F2;
+  --glass: rgba(44, 44, 46, .62);
+  --glass-edge: rgba(255, 255, 255, .12);
+  --bar: rgba(22, 22, 23, .78);
+  --shadow-card: none;
+  --shadow-glass: 0 6px 18px rgba(0, 0, 0, .4);
+  --i-blue: #0A84FF; --i-orange: #FF9F0A; --i-indigo: #5E5CE6; --i-red: #FF453A;
+  --i-gray: #8E8E93; --i-pink: #FF375F; --i-teal: #40C8E0; --i-green: #30D158;
+}
+
+/* --- сброс --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh;
+  font-family: var(--font); font-size: 17px; line-height: 22px; letter-spacing: -.01em;
+  color: var(--label); background: var(--bg); --page: var(--bg);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, video, svg, canvas, iframe { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, transparent); outline-offset: 2px; }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- шкала Dynamic Type --- */
+.t-large { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.022em; }
+.t-title1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+.t-title2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.018em; }
+.t-headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+.t-sub { font-size: 15px; line-height: 20px; }
+.t-foot { font-size: 13px; line-height: 18px; letter-spacing: 0; }
+/* «ПРОЕКТЫ» в словаре капсом — в заголовке iOS только первая буква */
+.tc { text-transform: lowercase; }
+.tc::first-letter { text-transform: uppercase; }
+
+/* ------------------------------------------------------------------
+   Материал «стекло» (Liquid Glass): кнопки панели, переключатели
+   ------------------------------------------------------------------ */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border: .5px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+/* кнопки-капсулы */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 50px; padding: 0 22px; border-radius: var(--r-btn);
+  font-size: 17px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+  transition: transform .25s var(--ease), background-color .2s, opacity .2s;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-fill { background: var(--tint); color: var(--on-tint); }
+.btn-gray { background: var(--fill-3); color: var(--tint); }
+.btn:active, .press:active { transform: scale(.96); }
+@media (hover: hover) { .btn-fill:hover { background: color-mix(in srgb, var(--tint) 88%, #000); } .btn-gray:hover { background: var(--fill-2); } }
+
+/* маленькая капсула «Открыть проект» — как «Загрузить» в App Store */
+.btn-get {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: var(--r-ctl);
+  background: var(--fill-3); color: var(--tint); font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+  white-space: nowrap; flex: none;
+}
+
+/* круглая кнопка панели */
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn);
+  color: var(--label); font-size: 15px; font-weight: 600; letter-spacing: 0;
+  transition: transform .25s var(--ease);
+}
+.icon-btn:active { transform: scale(.92); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn .i-sun { display: none; }
+[data-theme="dark"] .icon-btn .i-moon { display: none; }
+[data-theme="dark"] .icon-btn .i-sun { display: block; }
+
+/* переключатель (UISwitch) */
+.switch {
+  position: relative; flex: none; width: 51px; height: 31px; border-radius: 999px;
+  background: var(--fill); transition: background-color .25s var(--ease);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 999px;
+  background: #FFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06);
+  transition: transform .3s var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--i-green); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+/* сегменты (UISegmentedControl) */
+.segmented {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 2px; border-radius: 9px; background: var(--fill-3); min-width: 112px;
+}
+.segmented button {
+  position: relative; z-index: 1; height: 28px; padding: 0 12px; border-radius: 7px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--label);
+}
+.segmented .seg-thumb {
+  position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 7px;
+  background: #FFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
+  transition: transform .3s var(--ease);
+}
+[data-theme="dark"] .segmented .seg-thumb { background: #636366; }
+.segmented[data-on="1"] .seg-thumb { transform: translateX(100%); }
+
+/* ------------------------------------------------------------------
+   Списки (inset grouped)
+   ------------------------------------------------------------------ */
+.group-header {
+  padding: 0 20px 7px; font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0;
+  text-transform: uppercase; color: var(--label-2);
+}
+.group { background: var(--bg-elev); border-radius: var(--r-group); overflow: hidden; }
+.row {
+  position: relative; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 10px 16px;
+  transition: background-color .15s;
+}
+.row + .row::before, .group > li + li > .row::before {
+  content: ""; position: absolute; top: 0; right: 0; left: 60px; height: .5px; background: var(--sep);
+}
+a.row:active, a.row.is-pressed { background: var(--fill-2); }
+@media (hover: hover) { a.row:hover { background: var(--fill-3); } }
+.row-ico {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-icon);
+  background: var(--c, var(--i-gray)); color: #FFF;
+}
+.row-ico svg { width: 18px; height: 18px; }
+.row-text { flex: 1 1 auto; min-width: 0; }
+.row-title { display: block; font-size: 17px; line-height: 22px; }
+.row-sub { display: block; font-size: 15px; line-height: 20px; color: var(--label-2); }
+.row-value { flex: none; font-size: 17px; color: var(--label-2); }
+.row-chev { flex: none; width: 8px; height: 14px; color: var(--label-3); }
+
+/* ------------------------------------------------------------------
+   Навигационная панель (кейсы и главная на телефоне)
+   ------------------------------------------------------------------ */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px;
+  min-height: 60px; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+}
+/* прогрессивный блюр у края экрана (13.12.2026, по образцу hanumatori): пять слоёв,
+   каждый со своей силой размытия и своей полосой маски — к краю сильнее, к контенту в ноль.
+   Слои вставляет ios.js (.edge-blur > i ×5): сверху — в панель, снизу — под полосу разделов */
+/* один в один с hanumatori: зона 108 px (12 px уходят за край экрана), без подкраски,
+   слои 3 / 4,5 / 6 / 7,5 / 9 px, у каждого полоса маски шириной 40 % с шагом 20 % */
+.edge-blur { position: absolute; left: 0; right: 0; z-index: -1; height: 108px; pointer-events: none; isolation: isolate; overflow: hidden; --dir: to top; }
+.edge-blur > i { position: absolute; inset: 0; display: block; transition: opacity .25s var(--ease);
+  -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b)); }
+.edge-blur > i:nth-child(1) { --b: 3px;   --m: linear-gradient(var(--dir), transparent 0%, #000 20%, #000 40%, transparent 60%); }
+.edge-blur > i:nth-child(2) { --b: 4.5px; --m: linear-gradient(var(--dir), transparent 20%, #000 40%, #000 60%, transparent 80%); }
+.edge-blur > i:nth-child(3) { --b: 6px;   --m: linear-gradient(var(--dir), transparent 40%, #000 60%, #000 80%, transparent 100%); }
+.edge-blur > i:nth-child(4) { --b: 7.5px; --m: linear-gradient(var(--dir), transparent 60%, #000 80%, #000 100%); }
+.edge-blur > i:nth-child(5) { --b: 9px;   --m: linear-gradient(var(--dir), transparent 80%, #000 100%); }
+.edge-blur.is-top { top: -12px; }
+.edge-blur.is-bottom { position: fixed; bottom: -12px; z-index: 39; --dir: to bottom; transition: opacity .3s var(--ease); }
+.edge-blur.is-bottom.is-off { opacity: 0; }   /* полоса разделов остановилась перед «Следующим» — блюр больше не нужен */
+/* на главной (телефон) панель — в потоке над аватаром: блюр включается, когда страница уехала */
+.home .navbar:not(.is-scrolled) .edge-blur > i { opacity: 0; }
+/* браузер без backdrop-filter — просто растушёвка цветом страницы */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .edge-blur { background: linear-gradient(var(--dir), transparent, color-mix(in srgb, var(--page) 86%, transparent)); }
+  .edge-blur > i { display: none; }
+}
+/* короткое название — появляется, когда заголовок ушёл вверх. Режим наложения «Разница» (по просьбе
+   автора, 13.12.2026): белый текст инвертирует то, что под ним, и не теряется ни на кадре, ни на фоне.
+   У панели свой слой (sticky), внутри него смешивать не с чем — поэтому ios.js выносит надпись из панели
+   в body, а здесь она закреплена по центру поверх панели */
+.navbar-title {
+  position: fixed; top: 0; left: 50%; z-index: 51; height: 60px; line-height: 60px; max-width: 46vw;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none;
+  font-size: 17px; font-weight: 600; text-align: center; color: #FFF; mix-blend-mode: difference;
+  opacity: 0; transform: translate(-50%, 4px); transition: opacity .2s var(--ease), transform .3s var(--ease);
+}
+.navbar-title.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 961px) { .home .navbar-title { display: none; } }   /* на главной панель только на телефоне */
+.nav-back {
+  grid-column: 1; justify-self: start; display: inline-flex; align-items: center; gap: 7px;   /* 7, не 4: стрелка не липнет к слову (по просьбе автора) */
+  height: 44px; padding: 0 16px 0 12px; border-radius: var(--r-btn); color: var(--label);
+  font-size: 17px; font-weight: 600; transition: transform .25s var(--ease);
+}
+.nav-back:active { transform: scale(.95); }
+.nav-back svg { width: 12px; height: 20px; flex: none; }
+/* надписи в кнопках панели центруются по заглавным буквам, а не по строке: у строки сверху запас
+   под диакритику, и «RU», «Проекты» сидели выше середины кнопки и стрелки (по просьбе автора) */
+.nav-back span, .icon-btn [data-lang-code] { text-box: trim-both cap alphabetic; }
+.nav-actions { grid-column: 3; justify-self: end; display: flex; gap: 8px; }
+
+/* ------------------------------------------------------------------
+   Карточка проекта — текст на кадре (вариант D, 13.12.2026): заголовок со стрелкой
+   и короткая строка лежат на ролике; под ними прогрессивный градиент — затемнение
+   нарастает по плавной кривой, без видимого края. Без плашки, тегов и кнопки.
+   ------------------------------------------------------------------ */
+.card {
+  position: relative; display: block; overflow: hidden; border-radius: var(--r-card);
+  transform: translateZ(0);  /* скругление поверх видео в Safari */
+  transition: transform .4s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.card:active { transform: scale(.985); transition-duration: .2s; }
+.card-media { position: relative; display: block; overflow: hidden; background: var(--fill-3); }
+.card-media video, .card-media img, .card-media picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-media video, .card-media img { object-position: var(--pos, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--origin, 50% 50%); transition: transform .7s var(--ease); }
+.card-over { position: absolute; inset: 0; pointer-events: none; }
+.card-over::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 82%; background: linear-gradient(to top,
+  rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .612) 8.1%, rgba(0, 0, 0, .59) 15.5%, rgba(0, 0, 0, .556) 22.5%,
+  rgba(0, 0, 0, .512) 29%, rgba(0, 0, 0, .459) 35.3%, rgba(0, 0, 0, .402) 41.2%, rgba(0, 0, 0, .341) 47.1%,
+  rgba(0, 0, 0, .279) 52.9%, rgba(0, 0, 0, .218) 58.8%, rgba(0, 0, 0, .161) 64.7%, rgba(0, 0, 0, .109) 71%,
+  rgba(0, 0, 0, .064) 77.5%, rgba(0, 0, 0, .03) 84.5%, rgba(0, 0, 0, .008) 91.9%, rgba(0, 0, 0, 0) 100%); }
+.card-text { position: absolute; left: 22px; right: 22px; bottom: 18px; display: grid; gap: 4px; color: #FFF; text-shadow: 0 1px 14px rgba(0, 0, 0, .18); }
+.card-title { font-size: 24px; line-height: 29px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.card-sub { max-width: 560px; font-size: 15px; line-height: 20px; color: rgba(255, 255, 255, .86); text-wrap: balance;   /* строки поровну: короткий хвост во второй строке не остаётся (по просьбе автора) */
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@media (hover: hover) {
+  .card:hover .card-media video, .card:hover .card-media img { transform: scale(calc(var(--zoom, 1) * 1.03)); }
+}
+
+/* ==================================================================
+   ГЛАВНАЯ
+   ================================================================== */
+.home .navbar { display: none; }
+.shell {
+  display: grid; grid-template-columns: var(--side) minmax(0, var(--feed)); column-gap: var(--gap);
+  justify-content: center; align-items: start;
+  max-width: calc(var(--side) + var(--feed) + var(--gap) + 2 * var(--pad)); margin: 0 auto;
+  padding: var(--pad);
+}
+
+/* колонка «кто я» — как боковая панель iPad: залипает, внутри листается сама */
+.sidebar {
+  position: sticky; top: var(--pad);
+  display: flex; flex-direction: column; gap: 20px;
+  max-height: calc(100vh - 2 * var(--pad)); max-height: calc(100dvh - 2 * var(--pad));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.profile { display: grid; gap: 16px; padding: 24px 22px 22px; border-radius: var(--r-card); background: var(--bg-elev); box-shadow: var(--shadow-card); }
+.profile-top { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 26px; align-items: center; }   /* 26, не 16: хвост «A» не липнет к аватару (по просьбе автора) */
+.avatar {
+  position: relative; width: 96px; height: 96px; border-radius: 50%; overflow: hidden;
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.04); transform-origin: 50% 35%; }
+/* кадр автора (avatar.png из Загрузок, 13.12.2026): светлая подложка #F2F2F2 зашита в саму картинку, у круга фона нет —
+   иначе по краю на тёмной теме просвечивает светлый контур; scale 1.04 уводит срез плеч за край круга */
+.profile-name { font-family: "Urban Starblues", var(--font); font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: 0;
+  padding-left: 0; }   /* буквы вровень с ролью, хвост «A» выходит влево (по просьбе автора) */
+.profile-role { margin-top: 2px; font-size: 15px; line-height: 20px; color: var(--label); }
+.profile-geo { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; line-height: 16px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.profile-geo svg { width: 12px; height: 12px; flex: none; color: var(--tint); }
+.profile-geo br { display: none; }
+.profile-role, .profile-geo { padding-left: 9px; }   /* по линии, где начинается тело «A» (у шрифта имени до него — тонкий хвост, .28em) */
+.actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+.actions .btn { width: 100%; padding: 0 14px; }
+.bio { font-size: 15px; line-height: 21px; color: var(--label); }
+.bio .home-mute { color: var(--label-2); }
+.bio .home-role { display: none; }
+
+/* достижения — три плитки с цифрой (выбрано автором 13.12.2026 вместо списка со значками);
+   каждая ведёт в свой кейс. При наведении плитка поднимается, под текстом проступает
+   размытый и затемнённый KV проекта (`.win-kv`, картинка — инлайн-стилем в разметке) */
+.wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.win { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: space-between; gap: 14px;
+  height: 100%; min-height: 120px; padding: 13px 12px 12px;
+  border-radius: 14px; background: var(--bg-elev); box-shadow: var(--shadow-card); color: var(--label);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease); -webkit-tap-highlight-color: transparent; }
+.win:active { transform: scale(.97); }
+.win-kv { position: absolute; inset: -20px; z-index: -1; background: #000 center / cover no-repeat;
+  filter: blur(6px) saturate(1.2); opacity: 0; transform: scale(1.08);
+  transition: opacity .35s var(--ease), transform .6s var(--ease); }
+.win-kv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,.55)); }
+.win-big { font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .35s var(--ease); }
+.win-txt { font-size: 12px; line-height: 16px; color: var(--label-2); transition: color .35s var(--ease); }
+@media (hover: hover) {
+  .win:hover { transform: translateY(-6px); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .35); }
+  .win:hover:active { transform: translateY(-6px) scale(.97); }
+}
+.win:focus-visible { transform: translateY(-6px); }
+.win:hover .win-kv, .win:focus-visible .win-kv { opacity: 1; transform: scale(1); }
+.win:hover .win-big, .win:focus-visible .win-big { color: #FFF; }
+.win:hover .win-txt, .win:focus-visible .win-txt { color: rgba(255, 255, 255, .82); }
+@media (hover: none) { .win:hover .win-kv { opacity: 0; } .win:hover .win-big { color: var(--label); } .win:hover .win-txt { color: var(--label-2); } }
+
+.controls { display: grid; gap: 0; }
+.toolbar { justify-content: space-between; min-height: 56px; }
+.theme-pick { display: inline-flex; align-items: center; gap: 10px; color: var(--label-2); }
+.theme-pick > svg { width: 18px; height: 18px; flex: none; }
+
+.feed { display: grid; gap: 20px; min-width: 0; }   /* без заголовка «Проекты»: первая карточка — вровень с профилем */
+.feed .card-media { aspect-ratio: 51 / 20; }   /* все превью проектов — один кадр 2,55:1 */
+
+/* ------------------------------------------------------------------
+   Главная: ноутбук поуже и телефон
+   ------------------------------------------------------------------ */
+@media (max-width: 1200px) { :root { --side: 320px; --gap: 28px; } }
+@media (max-width: 960px) {
+  :root { --pad: 16px; }
+  .home .navbar { display: grid; }
+  .shell { display: block; padding-top: 0; }
+  .sidebar { position: static; max-height: none; overflow: visible; }
+  .profile { text-align: center; padding: 12px 20px 22px; background: none; box-shadow: none; }
+  .profile-top { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+  .avatar { width: 120px; height: 120px; }
+  .profile-name { font-size: 44px; line-height: 54px; padding-left: .43em; margin-bottom: 10px; }   /* по центру: краска смещена влево — сдвиг вправо */
+  .profile-geo { justify-content: center; }
+  .profile-role, .profile-geo { padding-left: 0; }   /* по центру сдвиг не нужен */
+  .actions { margin-top: 4px; }
+  .bio { text-align: left; }
+  .controls { display: none; }
+  .feed { margin-top: 36px; gap: 16px; }
+  /* на телефоне в 2,55:1 текст на кадре не помещается — кадр выше */
+  .feed .card-media { aspect-ratio: 16 / 10; }
+  .card-text { left: 16px; right: 16px; bottom: 14px; }
+  .card-title { font-size: 20px; line-height: 25px; }
+  .card-sub { -webkit-line-clamp: 3; }
+}
+
+/* ==================================================================
+   КЕЙС
+   ================================================================== */
+body.case { background: var(--bg-article); --page: var(--bg-article); }
+.case .navbar { margin-bottom: -60px; }   /* панель лежит поверх шапки статьи */
+.article { padding: 76px var(--pad) 0; }
+.article .b-text, .end { width: 100%; max-width: var(--text); margin-left: auto; margin-right: auto; }
+/* шапка кейса — по ширине медиа: слева надзаголовок и заголовок, справа роль (13.12.2026) */
+.art-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); column-gap: 48px; row-gap: 10px; align-items: end;
+  width: 100%; max-width: var(--media); margin: 0 auto; padding-top: 20px;
+}
+.art-head > .eyebrow, .art-head > .art-title { grid-column: 1; }
+.eyebrow { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--label-2); }
+.art-title { font-size: 44px; line-height: 50px; font-weight: 700; letter-spacing: -.028em; text-wrap: balance; }
+.art-role { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: grid; gap: 2px; padding-bottom: 6px; font-size: 15px; line-height: 20px; }
+.art-role-label { font-size: 13px; line-height: 18px; color: var(--label-2); }
+
+/* полоса разделов — стеклянная капсула с сегментами. С самого начала стоит внизу экрана,
+   а в конце статьи останавливается перед «Следующим» (13.12.2026): в разметке она стоит прямо
+   перед .end, sticky держит её у нижнего края, пока её место не поднимется в экран */
+.chips {
+  position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: flex; gap: 2px;
+  width: fit-content; max-width: min(var(--text), 100%); margin: 72px auto 0; padding: 4px; border-radius: var(--r-btn);
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  background: var(--glass); border: .5px solid var(--glass-edge); box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 15px; border-radius: var(--r-ctl);
+  font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--label);
+  transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+}
+.chip:active { transform: scale(.95); }
+@media (hover: hover) { .chip:not(.is-on):hover { background: var(--fill-3); } }
+.chip.is-on { background: var(--label); color: var(--bg-article); }
+.article [id] { scroll-margin-top: 84px; }
+
+/* поток: блок кейса = текст сверху (узкая колонка), медиа под ним (широкая) */
+.case-col { display: grid; }
+.case-block, .case-stack { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 84px; }
+.case-hero { margin-top: 36px; }
+.case-col > .case-block, .case-col > .case-stack { margin-top: 64px; }
+.case-col > .case-hero { margin-top: 36px; }
+/* обложка кейса — во всю ширину экрана, без скругления */
+.case-block.case-hero > .b-full { width: auto; max-width: none; margin: 0 calc(-1 * var(--pad)); }
+.article .case-hero > .b-full > .case-media { border-radius: 0; }
+.case-stack { gap: 44px; }
+.case-block.mt-gutter { margin-top: 12px !important; }
+.case-block > .b-text { order: -1; display: grid; gap: 28px; }
+.case-block > .b-media, .case-block > .b-full, .case-block > .b-c2-4, .case-block > .b-c3-4 {
+  width: 100%; max-width: var(--media); margin: 0 auto; display: grid; gap: 12px; align-content: start;
+}
+.b-note { display: grid; gap: 10px; }
+.b-text.is-split { gap: 28px; }
+
+.case-label { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+.case-label.is-plain { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--label-2); }
+.case-num { color: var(--tint); font-variant-numeric: tabular-nums; margin-right: .3em; }
+.case-body { font-size: 19px; line-height: 28px; letter-spacing: -.012em; }
+.case-body b, .case-body strong { font-weight: 600; }
+.case-body.is-muted { color: var(--label-2); }
+.b-note > .case-cap { font-size: 15px; line-height: 20px; color: var(--label-2); }
+
+/* медиа */
+.case-media {
+  position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--r-media);
+  background: var(--fill-3); transform: translateZ(0);
+}
+.case-media img, .case-media picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-media > video, .case-media > canvas, .case-media > iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+video.is-mirrored { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.case-media.is-embed { background: #000; }
+.case-media.is-crop > video, .case-media.is-crop img { object-position: center var(--crop, 50%); }
+.case-media.is-shift-l > video { transform: translateX(-.32%) scale(1.0064); }
+.case-hero .case-media.is-frame > video { width: calc(100% + var(--fl) + var(--fr)); max-width: none;
+  height: auto; aspect-ratio: var(--fa); margin: calc(-1 * var(--ft)) 0 0 calc(-1 * var(--fl)); object-fit: fill; transform: none; }
+.case-media.mock-bg { background: #F2F2F7; }
+/* контент на прозрачном фоне — без подложки и без скругленной рамки */
+.case-media.is-alpha, .case-media:has(video.alpha), .case-media.is-model { background: none; border-radius: 0; }
+/* чёрно-белая схема: в тёмной теме — негативом, иначе чёрные плашки пропадают на чёрном */
+[data-theme="dark"] .case-media.is-ink img { filter: invert(1); }
+.case-media.b-plate { container-type: inline-size; display: grid; place-items: center; background: none; border-radius: 0; }
+.b-plate > span { font-family: "Druk Cyr", var(--font); font-weight: 500; font-size: 8.63cqw; line-height: 1; letter-spacing: 0; white-space: nowrap; color: var(--label); }
+
+/* ряды и коллажи внутри медиа — те же пропорции, что на основном сайте */
+.b-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.b-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.b-row4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.b-row5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.b-row4 > .b-span2 { grid-column: span 2; }
+.b-row4 > .b-span3 { grid-column: span 3; }
+.b-stack, .b-col { display: grid; gap: 12px; align-content: start; }
+.b-half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.b-mood { display: grid; grid-template-columns: 377fr 623fr; gap: 12px; align-items: start; }
+.b-refs { display: grid; grid-template-columns: 501fr 241fr 241fr; gap: 12px; align-items: start; }
+.b-final { display: grid; grid-template-columns: 403fr 600fr; gap: 12px; align-items: start; }
+.b-loop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.b-tight > * { margin: 0; }
+
+/* кейс баннеров: форматы — как есть, почти без скругления */
+.case-banners .case-media { border-radius: 4px; background: none; }
+.case-banners .case-media:has(video) { border-radius: var(--r-media); }
+
+/* списки в тексте кейса — строками сгруппированного списка */
+.metrics, .scenarios { display: grid; margin-top: 4px; border-radius: var(--r-group); background: var(--bg-elev); overflow: hidden; }
+.metrics li, .scenarios li { position: relative; padding: 13px 16px; font-size: 17px; line-height: 22px; }
+.metrics li + li::before, .scenarios li + li::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--sep); }
+.scenarios { counter-reset: scenario; }
+.scenarios li { counter-increment: scenario; padding-left: 44px; }
+.scenarios li::after { content: counter(scenario); position: absolute; left: 16px; top: 13px; color: var(--tint); font-weight: 600; }
+body.case .metrics, body.case .scenarios, body.case .case-map { background: var(--fill-3); }
+
+.case-body .fmt { position: relative; display: block; padding: 11px 0; font-size: 15px; line-height: 20px; color: var(--label-2); }
+.case-body .fmt + .fmt { border-top: .5px solid var(--sep); }
+
+/* таблица «смысл → форма»: строки списка */
+.case-map { display: grid; border-radius: var(--r-group); overflow: hidden; }
+.map-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; padding: 13px 16px; font-size: 17px; line-height: 22px; }
+.case-map.is-3 .map-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); }
+.map-row + .map-row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--sep); }
+.map-a { font-weight: 600; }
+.map-b { display: flex; gap: 8px; color: var(--label-2); }
+.map-arrow { flex: none; color: var(--tint); }
+
+/* ссылка на публикацию — капсула */
+.b-pin { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--r-btn);
+  background: var(--fill-3); color: var(--tint); font-size: 17px; font-weight: 600; transition: transform .25s var(--ease); }
+.b-pin:active { transform: scale(.96); }
+.b-pin > span:first-child, .b-pin > span:last-child { display: none; }
+.b-pin svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; overflow: visible; }
+
+/* сравнение «тогда / сейчас» */
+.compare { position: relative; overflow: hidden; border-radius: var(--r-media); touch-action: pan-y; user-select: none; -webkit-user-select: none; --pos: 50%; cursor: ew-resize; }
+.compare picture { position: absolute; inset: 0; display: block; }
+.compare img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.compare-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #FFF; outline: none; box-shadow: 0 0 8px rgba(0, 0, 0, .25); }
+.compare-grip {
+  position: absolute; top: 50%; left: 50%; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px;
+  transform: translate(-50%, -50%); border-radius: 999px; background: rgba(255, 255, 255, .8); color: #000;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+
+/* 3D-модель */
+.case-media.is-model { aspect-ratio: 1 / 1; touch-action: none; cursor: grab; }
+.case-media.is-model.is-wide { aspect-ratio: 16 / 9; }
+.case-media.is-model.is-drag { cursor: grabbing; }
+.case-media.is-model canvas { display: block; width: 100%; height: 100%; }
+.model-hint { position: absolute; left: 50%; bottom: 16px; z-index: 1; transform: translateX(-50%);
+  padding: 7px 14px; border-radius: var(--r-ctl); background: var(--fill-3); color: var(--label-2);
+  font-size: 13px; line-height: 18px; font-weight: 600; pointer-events: none; white-space: nowrap; }
+
+/* ролик со звуком — системный плеер */
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-media); background: #000; }
+
+/* конец ленты — карточка «Контакты» (выбрал автор 13.12.2026 из четырёх вариантов): тёмная в обеих темах,
+   вопрос, строка-приглашение и те же кнопки, что в конце кейса; фоном — граффити-подпись справа.
+   Подпись — одним силуэтом: цвет сплошной, прозрачность у всего слоя, поэтому штрихи на пересечениях
+   не темнеют. Крупная, внизу, срезана нижним и боковыми краями — угадывается, а не читается (по просьбе автора).
+   Размер — от ширины карточки (cqw). Поправки в em — по чернилам шрифта: хвост «A» левее начала на .55em,
+   справа выходит на .12em, снизу на .29em; правый край чернил — на 12 % за карточкой, низ — на .6em под ней */
+.outro { margin-top: 28px; }
+.outro-card { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size;
+  padding: 34px 34px 32px; border-radius: var(--r-card); background: #101012; color: #FFF; box-shadow: var(--shadow-card); }
+.outro-sign { position: absolute; z-index: -1; right: calc(.12em - 12%); bottom: calc(.29em - .6em); padding-left: .55em;
+  font-family: "Urban Starblues", var(--font); font-size: 22cqw; line-height: 1; white-space: nowrap;
+  color: #FFF; opacity: .09; pointer-events: none; user-select: none; }
+.outro-label { display: block; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.outro-title { margin-top: 10px; max-width: 15em; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.026em; text-wrap: balance; }
+.outro-sub { margin-top: 10px; max-width: 30em; font-size: 17px; line-height: 24px; color: rgba(255, 255, 255, .72); text-wrap: pretty; }
+.outro .end-pills { margin-top: 26px; }
+.outro .btn-gray, .outro .end-round { background: rgba(255, 255, 255, .14); color: #FFF; }
+@media (hover: hover) { .outro .btn-gray:hover, .outro .end-round:hover { background: #FFF; color: #000; } }
+.outro-copy { margin-top: 16px; padding: 0 34px; font-size: 13px; line-height: 18px; color: var(--label-2); }
+@media (max-width: 960px) {
+  .outro { margin-top: 20px; }
+  .outro-card { padding: 26px 20px 22px; }
+  .outro-title { font-size: 28px; line-height: 33px; }
+  .outro-sign { font-size: 30cqw; }
+  .outro-copy { padding: 0 20px; }
+}
+
+/* конец кейса — плитки (выбрано автором 13.12.2026 из четырёх вариантов, по мотивам hanumatori):
+   «‹ Проекты» и «Следующий» на размытом затемнённом кадре, строка-приглашение, кнопки контактов, подвал */
+.end { margin-top: 88px; }
+.chips + .end { margin-top: 56px; }   /* полоса остановилась над плитками — между ними 56 */
+.end-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; }
+.end-back { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 16px 18px 18px; border-radius: var(--r-card);
+  background: var(--fill-3); color: var(--label); font-size: 17px; line-height: 22px; font-weight: 600; transition: transform .3s var(--ease); }
+.end-back svg { width: 12px; height: 20px; color: var(--tint); }
+.end-next { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  min-height: 150px; padding: 16px 20px 18px; border-radius: var(--r-card); background: #111; color: #FFF; transition: transform .3s var(--ease); }
+.end-kv { position: absolute; inset: -20px; z-index: -1; background: center / cover no-repeat; filter: blur(5px) saturate(1.15);
+  transform: scale(1.08); transition: transform .6s var(--ease); }
+.end-kv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,.68)); }
+.end-label { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+.end-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  font-size: 22px; line-height: 27px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.end-arr { flex: none; width: 22px; height: 22px; margin-bottom: 3px; fill: none; stroke: currentColor; stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.end-back:active, .end-next:active { transform: scale(.98); }
+@media (hover: hover) {
+  .end-next:hover .end-kv { transform: scale(1); }
+  .end-next:hover .end-arr { transform: translateX(3px); }
+  .end-back:hover { background: var(--fill-2); }
+}
+.end-contact { margin-top: 56px; }
+.end-lede { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.end-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.end-pill { height: 44px; padding: 0 16px; font-size: 15px; }
+.end-pill svg { width: 18px; height: 18px; }
+.end-round { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fill-3); color: var(--label);
+  transition: transform .25s var(--ease), background-color .2s, color .2s; }
+.end-round svg { width: 19px; height: 19px; }
+.end-round:active { transform: scale(.94); }
+@media (hover: hover) { .end-round:hover { background: var(--label); color: var(--bg-article); } }
+.end-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 56px; padding: 18px 0 64px;
+  border-top: .5px solid var(--sep); font-size: 13px; line-height: 18px; color: var(--label-2); }
+.end-foot a { display: inline-flex; align-items: center; gap: 2px; color: var(--tint); font-weight: 600; }
+.end-foot svg { width: 14px; height: 14px; }
+@media (max-width: 600px) {
+  .end-row { grid-template-columns: minmax(0, 1fr); }
+  .end-back { order: 1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding: 14px 16px; }
+}
+.article .group { background: var(--fill-3); }
+
+/* ------------------------------------------------------------------
+   Кейс: узкие экраны
+   ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .art-head { grid-template-columns: minmax(0, 1fr); }
+  .art-role { grid-column: 1; grid-row: auto; margin-top: 6px; padding-bottom: 0; }
+  .art-title { font-size: 34px; line-height: 41px; }
+  .case-label { font-size: 22px; line-height: 28px; }
+  .case-body { font-size: 17px; line-height: 25px; }
+  .case-col > .case-block, .case-col > .case-stack { margin-top: 48px; }
+  .b-row3, .b-row4, .b-row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-row4 > .b-span2, .b-row4 > .b-span3 { grid-column: 1 / -1; }
+  .b-row4 > .b-tall-m { grid-column: 2; grid-row: 1 / span 2; }
+  .b-row4 > .b-full-m { grid-column: 1 / -1; }
+  .b-row2.is-stack-m, .b-mood, .b-refs, .b-final { grid-template-columns: minmax(0, 1fr); }
+  .b-loop { flex-wrap: wrap; justify-content: flex-start; }
+  .case-media.is-model.is-wide { aspect-ratio: 1 / 1; }
+  .map-row, .case-map.is-3 .map-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .case-map.is-3 .map-b + .map-b { padding-left: 0; }
+}
+@media (max-width: 600px) {
+  .nav-back span { display: none; }
+  .nav-back { width: 44px; padding: 0; justify-content: center; }
+  .art-title { font-size: 30px; line-height: 36px; }
+}
+
+/* меньше движения — без анимаций */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}

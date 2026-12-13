@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru" data-title-key="title.case.rossiya">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">   <!-- вторая версия на vercel.app: в поиске не спорит с alexandrminh.com; снять при переезде на основной домен -->
+<meta name="theme-color" content="#FFFFFF">
+<title>«Это Россия, детка!» — кейс</title>
+<script>
+  // тема до отрисовки: выбор пользователя, иначе — как в системе
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('v2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/ios.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body class="case case-rossiya">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.6 10.9 20.4 3.2c.7-.3 1.4.4 1.1 1.1l-7.7 17.8c-.3.8-1.4.7-1.6-.1l-1.8-6.6-6.6-1.8c-.8-.2-.9-1.3-.2-1.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></g></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20.3 3.3 3.8 10.1c-.8.3-.7 1.5.1 1.7l6.5 1.8 1.8 6.5c.2.8 1.4.9 1.7.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.7A8.6 8.6 0 0 1 9.3 3.8a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16.5 5-5 3.5 3.5L20 7.5"/><path d="M15 7.5h5v5"/></g></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.6 3.4 3.9 5.6 2.5 10.4l3.4 1.2v8.9h12.2v-8.9l3.4-1.2-1.4-4.8-4.7-2.2c-.6 1.6-1.8 2.6-3.4 2.6S9.2 5 8.6 3.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-dprofile" viewBox="-6 -6 52 52"><path fill="currentColor" fill-rule="evenodd" d="M28.33 3.45l8.22 8.22c4.6 4.6 4.6 12.06 0 16.66l-8.22 8.22c-4.6 4.6-12.06 4.6-16.66 0l-8.22-8.22c-4.6-4.6-4.6-12.06 0-16.66l8.22-8.22c4.6-4.6 12.06-4.6 16.66 0ZM5.5 24.79v-9.58c0-5.36 4.35-9.71 9.71-9.71h9.58c5.36 0 9.71 4.35 9.71 9.71v9.58c0 5.36-4.35 9.71-9.71 9.71h-9.58c-5.36 0-9.71-4.35-9.71-9.71Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4.5" y="9.5" width="3.2" height="10" rx=".6"/><circle cx="6.1" cy="5.9" r="1.9"/><path d="M10.5 9.5h3v1.6c.7-1.1 1.9-1.9 3.5-1.9 2.6 0 3.5 1.7 3.5 4.4v5.9h-3.2v-5.2c0-1.3-.4-2.2-1.7-2.2s-2 .9-2 2.3v5.1h-3.1Z"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="navbar">
+  <a class="nav-back glass" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a>
+  <span class="navbar-title" data-i18n="bar.russia">Это Россия</span>
+  <div class="nav-actions">
+    <button class="icon-btn glass" type="button" data-theme-toggle data-i18n-aria="v2.theme" aria-label="Сменить тему"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="icon-btn glass" type="button" data-lang-toggle data-i18n-aria="v2.lang" aria-label="Переключить на английский"><span data-lang-code>RU</span></button>
+  </div>
+</header>
+
+<main class="article" id="top">
+  <header class="art-head">
+    <p class="eyebrow" data-i18n="case2.tags" data-fmt="tags">B2C/Travel/3D/AI/<br>Visual system/mascot</p>
+    <h1 class="art-title" data-i18n="case2.lede" data-title-src>Это Россия, детка!</h1>
+    <p class="art-role"><span class="art-role-label" data-i18n="case2.role.label">Моя роль</span><span data-i18n="case2.role">Автор всей кампании</span></p>
+  </header>
+
+  <div class="case-col">
+    
+
+    <div class="case-block case-hero">
+      <div class="b-full"><span class="case-media is-crop" style="aspect-ratio: 1540 / 449; --crop: 22%"><video src="assets/img/case-rossiya/hero-bear.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/hero-bear.jpg" aria-label="Герой: медведь у берёзы"></video></span></div>
+    </div>
+
+    <section id="context" class="case-stack mt-block">
+      <div class="case-block">
+        <div class="b-text"><div class="b-note">
+          <p class="case-label is-plain"><span data-i18n="case2.summary.label">Кратко</span></p>
+          <p class="case-body is-muted" data-i18n="case2.summary">Я&nbsp;придумал маскота и&nbsp;разработал визуальную систему спецпроекта РИА Новости и&nbsp;«Одноклассников»&nbsp;— от&nbsp;первых набросков до&nbsp;запуска кампании. За&nbsp;две недели без&nbsp;платного продвижения проект принёс больше 12&nbsp;000 новых подписчиков.</p>
+        </div></div>
+      </div>
+      <div class="case-block mt-block">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 3080 / 746"><picture><source srcset="assets/img/case-rossiya/lake.avif" type="image/avif"><source srcset="assets/img/case-rossiya/lake.webp" type="image/webp"><img src="assets/img/case-rossiya/lake.webp" alt="Озеро и горы" width="1860" height="450" decoding="async"></picture></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span data-i18n="case2.nav.context">Контекст</span></p>
+          <p class="case-body" data-i18n="case2.context.body">Совместный спецпроект РИА Новости и&nbsp;«Одноклассников» о&nbsp;путешествиях по&nbsp;России. Аудитория «Одноклассников»&nbsp;— люди 25–45 лет.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="problem" class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 3080 / 1084"><picture><source srcset="assets/img/case-rossiya/forest.avif" type="image/avif"><source srcset="assets/img/case-rossiya/forest.webp" type="image/webp"><img src="assets/img/case-rossiya/forest.webp" alt="Лес" width="1860" height="654" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case2.nav.problem">Проблема</span></p>
+        <p class="case-body" data-i18n="case2.problem.body">За&nbsp;две недели и&nbsp;без&nbsp;бюджета на&nbsp;рекламу нужно было привести людей в&nbsp;группу РИА Новости в&nbsp;«Одноклассниках» и&nbsp;вовлечь их&nbsp;в&nbsp;фотоконкурс. Охват мог дать только сам контент, поэтому им&nbsp;должно было хотеться делиться.<br><br>Аудитория уже путешествует по&nbsp;стране, но&nbsp;не&nbsp;считает это&nbsp;поводом для&nbsp;гордости. Нужен был образ, через который о&nbsp;своих поездках хочется рассказывать.</p>
+      </div></div>
+    </section>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1020 / 682"><picture><source srcset="assets/img/case-rossiya/sketchbook.avif" type="image/avif"><source srcset="assets/img/case-rossiya/sketchbook.webp" type="image/webp"><img src="assets/img/case-rossiya/sketchbook.webp" alt="Скетчбук на брёвнах" width="1860" height="1240" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"></div>
+    </div>
+
+    <section id="process" class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 3060 / 1488"><picture><source srcset="assets/img/case-rossiya/wireframe-render.avif" type="image/avif"><source srcset="assets/img/case-rossiya/wireframe-render.webp" type="image/webp"><img src="assets/img/case-rossiya/wireframe-render.webp" alt="Вайрфрейм и рендер медведя" width="1860" height="904" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case2.nav.task">Процесс</span></p>
+        <p class="case-body" data-i18n="case2.task.body"><b>Идея.</b><br>В&nbsp;центре проекта&nbsp;— фотоконкурс: люди присылают снимки из&nbsp;поездок по&nbsp;России. Чтобы конкурс стал общей историей, нужен был герой, который едет вместе с&nbsp;участниками. Так появился медведь с&nbsp;рюкзаком.<br><br>Путешествовать&nbsp;— значит идти, поэтому он&nbsp;всегда в&nbsp;движении.</p>
+        <p class="case-body" data-i18n="case2.task.character"><b>Персонаж.</b><br>Начал со&nbsp;скетчей, потом сделал 3D-модель и&nbsp;на ней отработал форму, пропорции и&nbsp;позы. Финальные картинки&nbsp;— ИИ-рендеры поверх этой модели.</p>
+      </div></div>
+    </section>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><video class="film" src="assets/img/case-rossiya/film-1080.mp4?v=4" poster="assets/img/case-rossiya/posters/film.jpg?v=4" controls playsinline preload="metadata" aria-label="Ролик с медведем-путешественником"></video></div>
+      <div class="b-text"><p class="case-body" data-i18n="case2.film.body">Рекламный ролик, привлекающий пользователей к&nbsp;участию в&nbsp;конкурсе.<br><br>Seedance&nbsp;+ Claude&nbsp;+ Blender&nbsp;+ After&nbsp;Effects</p></div>
+    </div>
+
+    <div class="case-block mt-gutter">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1020 / 441"><picture><source srcset="assets/img/case-rossiya/bear-mountains.avif" type="image/avif"><source srcset="assets/img/case-rossiya/bear-mountains.webp" type="image/webp"><img src="assets/img/case-rossiya/bear-mountains.webp" alt="Медведь в горах" width="1860" height="802" loading="lazy" decoding="async"></picture></span>
+              <div class="b-row2 is-stack-m"><span class="case-media" style="aspect-ratio: 1 / 1"><video src="assets/img/case-rossiya/wire-back.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/wire-back.jpg" aria-label="Сетка модели сзади"></video></span><span class="case-media is-alpha" style="aspect-ratio: 1 / 1"><img src="assets/img/case-rossiya/turnaround-loop.webp" alt="Медведь спереди, сбоку и сзади" width="1000" height="1000" loading="lazy" decoding="async"></span></div>
+              <span class="case-media is-model is-wide" data-model="assets/img/case-rossiya/bear.bin" data-bg="255,255,255" aria-label="3D-модель медведя: потяните, чтобы повернуть"><span class="model-hint" data-i18n="case2.model.hint">Можно потрогать</span></span></div>
+      <div class="b-text"></div>
+    </div>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1280 / 712"><video src="assets/img/case-rossiya/blender-forest.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/blender-forest.jpg" aria-label="Сцена с медведем в лесу в Blender"></video></span></div>
+      <div class="b-text"></div>
+    </div>
+
+    <section class="case-stack mt-block" aria-label="Стикерпак">
+      <div class="case-block">
+        <div class="b-media"><span class="case-media is-alpha" style="aspect-ratio: 2040 / 2051"><picture><source srcset="assets/img/case-rossiya/stickers.avif" type="image/avif"><source srcset="assets/img/case-rossiya/stickers.webp" type="image/webp"><img src="assets/img/case-rossiya/stickers.webp" alt="Стикерпак" width="1690" height="1700" loading="lazy" decoding="async"></picture></span></div>
+        <div class="b-text"><p class="case-body" data-i18n="case2.stickers.note"><b>Стикерпак.</b><br>Персонаж перешёл в&nbsp;плоскую иллюстрацию: 20 стикеров на&nbsp;каждый день. Стикерпак вышел в&nbsp;«Одноклассниках» от&nbsp;имени РИА Новости и&nbsp;приводил людей в&nbsp;группы агентства, где шёл конкурс.</p></div>
+      </div>
+    </section>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-rossiya/key-visual.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/key-visual.jpg" aria-label="Key visual «Путешествуй по России»"></video></span></div>
+      <div class="b-text"><p class="case-body" data-i18n="case2.keyvisual.note"><b>Кампания.</b><br>KV, баннеры, короткий ролик, посты, сторис и&nbsp;видеографика на&nbsp;весь период проекта.<br><br>В&nbsp;финальном моушн-баннере медведь идёт, слово «России» вращается, а&nbsp;сквозь него пролетают названия городов. Страна огромная, и&nbsp;маршрутов в&nbsp;ней бесконечно много.</p></div>
+    </div>
+
+    <section id="solution" class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-rossiya/phone-screens.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/phone-screens.jpg" aria-label="Три экрана телефона"></video></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case2.nav.solution">Решение</span></p>
+        <p class="case-body" data-i18n="case2.solution.body"><b>Медведь с&nbsp;рюкзаком.</b><br>Медведь&nbsp;— главный образ России, его знают все: персонажа не&nbsp;нужно было годами раскручивать. Рюкзак превращает символ силы в&nbsp;путешественника, такого же, как&nbsp;зритель.<br><br><b>Попутчик, а&nbsp;не&nbsp;талисман.</b><br>Медведь идёт по&nbsp;стране: устаёт, опаздывает, злится&nbsp;— и&nbsp;всё равно идёт. Зритель узнаёт в&nbsp;нём себя.</p>
+      </div></div>
+    </section>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1870 / 1166"><picture><source srcset="assets/img/case-rossiya/banner-cards.avif" type="image/avif"><source srcset="assets/img/case-rossiya/banner-cards.webp" type="image/webp"><img src="assets/img/case-rossiya/banner-cards.webp" alt="Баннерная система: карточки" width="1860" height="1160" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-body" data-i18n="case2.solution.attract"><b>Привлечь и&nbsp;удержать.</b><br>У&nbsp;каждого канала своя задача:</p>
+        <div class="case-map"><p class="map-row"><span class="map-a" data-i18n="case2.map.1a">Стикерпак, баннеры, ролик</span><span class="map-b"><span class="map-arrow" aria-hidden="true">→</span><span data-i18n="case2.map.1b">Приводят людей в&nbsp;группу</span></span></p><p class="map-row"><span class="map-a" data-i18n="case2.map.2a">Посты, сторис</span><span class="map-b"><span class="map-arrow" aria-hidden="true">→</span><span data-i18n="case2.map.2b">Удерживают аудиторию</span></span></p><p class="map-row"><span class="map-a" data-i18n="case2.map.3a">Фотоконкурс</span><span class="map-b"><span class="map-arrow" aria-hidden="true">→</span><span data-i18n="case2.map.3b">Делает её&nbsp;активной</span></span></p></div>
+        <p class="case-body" data-i18n="case2.solution.attract2">Стикеры подходят к&nbsp;любой переписке, поэтому расходятся сами. Короткий ролик попадает в&nbsp;ленту бесплатно, как&nbsp;обычный контент. Конкурс&nbsp;— центр проекта: из‑за него в&nbsp;группу возвращаются и&nbsp;в ней участвуют.</p>
+      </div></div>
+    </div>
+
+    <div class="case-block mt-gutter">
+      <div class="b-media"><span class="case-media is-alpha" style="aspect-ratio: 1021 / 440"><picture><source srcset="assets/img/case-rossiya/ok-banners.avif" type="image/avif"><source srcset="assets/img/case-rossiya/ok-banners.webp" type="image/webp"><img src="assets/img/case-rossiya/ok-banners.webp" alt="Рекламные баннеры спецпроекта в Одноклассниках" width="2042" height="880" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"></div>
+    </div>
+
+    <div class="case-block mt-block">
+      <div class="b-media"><div class="b-row2">
+                <span class="case-media" style="aspect-ratio: 1000 / 1198"><picture><source srcset="assets/img/case-rossiya/ok-post-1.avif" type="image/avif"><source srcset="assets/img/case-rossiya/ok-post-1.webp" type="image/webp"><img src="assets/img/case-rossiya/ok-post-1.webp" alt="Пост в Одноклассниках, 1" width="998" height="1198" loading="lazy" decoding="async"></picture></span>
+                <span class="case-media" style="aspect-ratio: 1000 / 1012"><picture><source srcset="assets/img/case-rossiya/ok-post-2.avif" type="image/avif"><source srcset="assets/img/case-rossiya/ok-post-2.webp" type="image/webp"><img src="assets/img/case-rossiya/ok-post-2.webp" alt="Пост в Одноклассниках, 2" width="998" height="1010" loading="lazy" decoding="async"></picture></span>
+              </div></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-body" data-i18n="case2.solution.reward"><b>Награда&nbsp;— сам медведь.</b><br>Медведь появлялся не&nbsp;на&nbsp;всех снимках: его получали только лучшие фото, с&nbsp;отметкой автора в&nbsp;группе агентства. Так конкурс стал соревнованием. Такую награду нельзя купить, а&nbsp;проекту она ничего не&nbsp;стоила.</p>
+        <p class="case-body" data-i18n="case2.solution.craft"><b>3D и&nbsp;2D.</b><br>В&nbsp;ленте, где почти всё&nbsp;— видео, сильнее работает объёмный герой, поэтому KV, видеографика и&nbsp;рендеры сделаны в&nbsp;3D. В&nbsp;переписке и&nbsp;на&nbsp;фото участников медведь плоский: так он&nbsp;ближе к&nbsp;человеку и&nbsp;сразу читается как&nbsp;награда за&nbsp;конкурс.<br><br><b>3D для&nbsp;контроля, ИИ&nbsp;для&nbsp;скорости.</b><br>Модель задаёт форму и&nbsp;позу, ИИ&nbsp;дорабатывает рендер.<br><br><b>Бренд на&nbsp;рюкзаке.</b><br>На&nbsp;рюкзаке&nbsp;— паттерн РИА Новости: агентство едет вместе с&nbsp;медведем без&nbsp;логотипа.</p>
+      </div></div>
+    </div>
+
+    <section id="result" class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-rossiya/winter-forest.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-rossiya/posters/winter-forest.jpg" aria-label="Финальное фото: зимний лес"></video></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case2.nav.result">Результат</span></p>
+        <div class="b-tight"><p class="case-body" data-i18n="case2.result.lede">Без&nbsp;платного продвижения&nbsp;— только органика и&nbsp;пресс-релизы:</p><ul class="case-body metrics" data-i18n="case2.result.metrics"><li>больше 12&nbsp;000 новых подписчиков группы РИА Новости в&nbsp;«Одноклассниках»</li><li>больше 840&nbsp;000 охвата у&nbsp;поста фотоконкурса</li><li>больше 9&nbsp;000 скачиваний стикерпака</li><li>8&nbsp;800 комментариев</li><li>3,9&nbsp;млн просмотров материалов спецпроекта</li><li>1&nbsp;560 реакций и&nbsp;369 репостов</li></ul></div>
+        <a class="b-pin" href="https://www.sostav.ru/publication/kak-rasskazat-o-krasote-rossii-i-privlech-12-tysyach-podpischikov-bez-platnogo-prodvizheniya-79925.html" target="_blank" rel="noopener" data-btn="data-btn" aria-label="Открыть статью на Sostav.ru в новой вкладке"><span>[</span><span>Sostav.ru</span><svg data-arrow="data-arrow" aria-hidden="true" viewBox="0 0 22 22"><g data-rot="data-rot"><path d="M5 17 L17 5"></path><path d="M5 5 H17 V17"></path></g></svg><span>]</span></a>
+        <p class="case-cap" data-i18n="case2.sostav.caption">О&nbsp;проекте написал Sostav.ru.</p>
+      </div></div>
+    </section>
+   
+  </div>
+
+  <nav class="chips" aria-label="Это Россия">
+    <a class="chip" href="#context" data-i18n="case2.nav.context">Контекст</a>
+    <a class="chip" href="#problem" data-i18n="case2.nav.problem">Проблема</a>
+    <a class="chip" href="#process" data-i18n="case2.nav.task">Процесс</a>
+    <a class="chip" href="#solution" data-i18n="case2.nav.solution">Решение</a>
+    <a class="chip" href="#result" data-i18n="case2.nav.result">Результат</a>
+  </nav>
+
+  <section class="end">
+    <div class="end-row">
+      <a class="end-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a>
+      <a class="end-next" href="case-vk.html"><span class="end-kv" aria-hidden="true" style="background-image: url(assets/img/shared/row-vk.webp)"></span><span class="end-label" data-i18n="case2.next">Следующий</span><span class="end-title"><span class="end-name" data-i18n="case2.next.title">РИА Новости. Motion-пакет для&nbsp;ВКонтакте</span><svg class="end-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="end-contact" id="contact">
+      <p class="end-lede" data-i18n="end.lede">Есть проект, идея или&nbsp;просто вопрос&nbsp;— пишите, всегда на&nbsp;связи.</p>
+      <div class="end-pills">
+        <a class="btn btn-fill end-pill" href="https://t.me/minh_work" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Telegram</span></a>
+        <a class="btn btn-gray end-pill" href="mailto:alexandrminh@yandex.ru"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>alexandrminh@yandex.ru</span></a>
+        <a class="btn btn-gray end-pill" href="assets/cv/alexandr-minh-cv-ru.pdf" target="_blank" rel="noopener" data-cv><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="resume.title">CV</span></a>
+        <a class="end-round" href="https://dprofile.ru/alexandr_minh" target="_blank" rel="noopener" aria-label="Dprofile"><svg aria-hidden="true"><use href="#i-dprofile"/></svg></a>
+        <a class="end-round" href="https://www.instagram.com/alexandr_minh?stkn=ODU0OWRyNWN0ZDd2&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-camera"/></svg></a>
+        <a class="end-round" href="https://www.linkedin.com/in/alexandr-minh-91b0113b8/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+      </div>
+    </div>
+    <footer class="end-foot"><span>©2026 Alexandr Minh</span><a href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a></footer>
+  </section>
+</main>
+
+<script src="assets/js/ios.js"></script>
+</body>
+</html>

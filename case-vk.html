@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru" data-title-key="title.case.vk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">   <!-- вторая версия на vercel.app: в поиске не спорит с alexandrminh.com; снять при переезде на основной домен -->
+<meta name="theme-color" content="#FFFFFF">
+<title>РИА Новости. Motion-пакет для&nbsp;ВКонтакте — кейс</title>
+<script>
+  // тема до отрисовки: выбор пользователя, иначе — как в системе
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('v2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/ios.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body class="case case-vk">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 8 14"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.6 10.9 20.4 3.2c.7-.3 1.4.4 1.1 1.1l-7.7 17.8c-.3.8-1.4.7-1.6-.1l-1.8-6.6-6.6-1.8c-.8-.2-.9-1.3-.2-1.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></g></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><path d="M20.3 3.3 3.8 10.1c-.8.3-.7 1.5.1 1.7l6.5 1.8 1.8 6.5c.2.8 1.4.9 1.7.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.7A8.6 8.6 0 0 1 9.3 3.8a8.6 8.6 0 1 0 10.9 10.9Z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2"/><rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2"/><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16.5 5-5 3.5 3.5L20 7.5"/><path d="M15 7.5h5v5"/></g></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.6 3.4 3.9 5.6 2.5 10.4l3.4 1.2v8.9h12.2v-8.9l3.4-1.2-1.4-4.8-4.7-2.2c-.6 1.6-1.8 2.6-3.4 2.6S9.2 5 8.6 3.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-dprofile" viewBox="-6 -6 52 52"><path fill="currentColor" fill-rule="evenodd" d="M28.33 3.45l8.22 8.22c4.6 4.6 4.6 12.06 0 16.66l-8.22 8.22c-4.6 4.6-12.06 4.6-16.66 0l-8.22-8.22c-4.6-4.6-4.6-12.06 0-16.66l8.22-8.22c4.6-4.6 12.06-4.6 16.66 0ZM5.5 24.79v-9.58c0-5.36 4.35-9.71 9.71-9.71h9.58c5.36 0 9.71 4.35 9.71 9.71v9.58c0 5.36-4.35 9.71-9.71 9.71h-9.58c-5.36 0-9.71-4.35-9.71-9.71Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4.5" y="9.5" width="3.2" height="10" rx=".6"/><circle cx="6.1" cy="5.9" r="1.9"/><path d="M10.5 9.5h3v1.6c.7-1.1 1.9-1.9 3.5-1.9 2.6 0 3.5 1.7 3.5 4.4v5.9h-3.2v-5.2c0-1.3-.4-2.2-1.7-2.2s-2 .9-2 2.3v5.1h-3.1Z"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="navbar">
+  <a class="nav-back glass" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a>
+  <span class="navbar-title" data-i18n="bar.vk">РИА × ВКонтакте</span>
+  <div class="nav-actions">
+    <button class="icon-btn glass" type="button" data-theme-toggle data-i18n-aria="v2.theme" aria-label="Сменить тему"><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="icon-btn glass" type="button" data-lang-toggle data-i18n-aria="v2.lang" aria-label="Переключить на английский"><span data-lang-code>RU</span></button>
+  </div>
+</header>
+
+<main class="article" id="top">
+  <header class="art-head">
+    <p class="eyebrow" data-i18n="case3.tags" data-fmt="tags">B2C/Banner production/<br>Social media<br>advertising/Illustration</p>
+    <h1 class="art-title" data-i18n="case3.lede" data-title-src>РИА Новости.<br>Motion-пакет для&nbsp;ВКонтакте</h1>
+    <p class="art-role"><span class="art-role-label" data-i18n="case3.role.label">Моя роль</span><span data-i18n="case3.role">Автор всего цикла<br>рекламной кампании</span></p>
+  </header>
+
+  <div class="case-col">
+    
+
+    <div class="case-block case-hero">
+      <div class="b-full"><span class="case-media" style="aspect-ratio: 1540 / 449"><video src="assets/img/case-vk/hero-crowd.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/hero-crowd.jpg" aria-label="Обложка: персонажи кампании"></video></span></div>
+    </div>
+
+    <section class="case-block mt-block">
+      <div class="b-text"><div class="b-note">
+        <p class="case-label is-plain"><span data-i18n="case3.summary.label">Кратко</span></p>
+        <p class="case-body is-muted is-set" data-i18n="case3.summary">За девять дней собрал 15 роликов<br>и 15 баннеров для ВКонтакте.<br>Кампания три квартала приводила<br>подписчиков в сообщество РИА Новости:<br>16&nbsp;355 человек, около 80&nbsp;₽ за каждого.</p>
+      </div></div>
+    </section>
+
+    <!-- контекст и проблема делят один мокап: контекст сверху колонки,
+         проблема стоит на нижней границе картинки -->
+    <section id="context" class="case-block mt-block">
+      <div class="b-media"><span class="case-media" style="aspect-ratio: 1020 / 818"><picture><source srcset="assets/img/case-vk/vk-banner.avif" type="image/avif"><source srcset="assets/img/case-vk/vk-banner.webp" type="image/webp"><img src="assets/img/case-vk/vk-banner.webp" alt="Мокап рекламы ВКонтакте" width="1860" height="1494" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text is-split"><div class="b-note">
+        <p class="case-label"><span data-i18n="case3.nav.context">Контекст</span></p>
+        <p class="case-body is-set" data-i18n="case3.context.body">РИА Новости растит сообщество<br>во ВКонтакте через платную рекламу.<br><br>У бренда устоявшийся визуальный код: плоские<br>иллюстрированные персонажи в синей палитре<br>с фирменным паттерном.<br>Сроки: черновики через 6 дней, финал через 9</p>
+      </div><div class="b-note" id="problem">
+        <p class="case-label"><span data-i18n="case3.nav.problem">Проблема</span></p>
+        <p class="case-body is-set" data-i18n="case3.problem.body">Перформанс-креатив должен остановить ленту<br>в первые секунды.<br>Но спокойный корпоративный стиль в ленте легко<br>принять за фон, а выходить за его рамки было нельзя.<br><br>SMM-отдел добавил своих ограничений: текст не<br>больше 20% площади, без капслока и интерфейсных<br>элементов, ролик до 30 секунд.<br><br>В ленте до логотипа досматривают не все.<br>Значит, бренд должен узнаваться раньше:<br>по стилю, цвету, персонажам.</p>
+      </div></div>
+    </section>
+
+    <section id="process" class="case-block mt-block">
+      <div class="b-media"><span class="case-media is-alpha" style="aspect-ratio: 2040 / 1240"><picture><source srcset="assets/img/case-vk/characters.avif" type="image/avif"><source srcset="assets/img/case-vk/characters.webp" type="image/webp"><img src="assets/img/case-vk/characters.webp" alt="Восемь персонажей кампании" width="1860" height="1130" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case3.nav.process">Процесс</span></p>
+        <p class="case-body is-set" data-i18n="case3.process.body"><b>Сюжеты.</b><br>Пять преимуществ агентства я&nbsp;перевёл в&nbsp;пять<br>визуальных метафор.<br><br><b>Сценарии.</b><br>Для&nbsp;каждого ролика расписал, что&nbsp;зритель видит<br>в&nbsp;первую секунду, когда появляется сообщение<br>и&nbsp;когда бренд, и&nbsp;собрал раскадровку до&nbsp;начала<br>анимации. При&nbsp;сроке в&nbsp;девять дней переделывать<br>готовую анимацию было бы&nbsp;некогда.<br><br><b>Персонажи.</b><br>Дорисовал восемь новых героев в&nbsp;стилистике РИА:<br>сценариям нужны были разные люди.<br><br><b>Форматы.</b><br>Каждый сюжет&nbsp;— в&nbsp;трёх версиях: 16:9, 1:1, 9:16.</p>
+      </div></div>
+    </section>
+
+    <section class="case-stack mt-block" aria-label="Пять сюжетов">
+      <div class="case-block">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-vk/story-1-exclusivity.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/story-1-exclusivity.jpg" aria-label="Толпа персонажей, один выходит вперёд"></video></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span class="case-num">01</span><span data-i18n="case3.story1.title">Исключительность</span></p>
+          <p class="case-body is-set" data-i18n="case3.story1.body">Герой выходит из одинаковой толпы —<br>образ человека, который выбирает быть в авангарде.</p>
+        </div></div>
+      </div>
+      <div class="case-block mt-step">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-vk/story-2-speed.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/story-2-speed.jpg" aria-label="Сигнал от вышки доходит до телефона"></video></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span class="case-num">02</span><span data-i18n="case3.story2.title">Скорость</span></p>
+          <p class="case-body is-set" data-i18n="case3.story2.body">Сигнал проходит от вышек к телефону,<br>визуализируя скорость получения новостей.</p>
+        </div></div>
+      </div>
+      <div class="case-block mt-step">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-vk/story-3-scale.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/story-3-scale.jpg" aria-label="Карта мира, события сходятся к знаку"></video></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span class="case-num">03</span><span data-i18n="case3.story3.title">Масштаб</span></p>
+          <p class="case-body is-set" data-i18n="case3.story3.body">События из разных точек мира сходятся<br>к знаку РИА Новости.</p>
+        </div></div>
+      </div>
+      <div class="case-block mt-step">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-vk/story-4-immediacy.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/story-4-immediacy.jpg" aria-label="Редакция за ноутбуками, новости разлетаются"></video></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span class="case-num">04</span><span data-i18n="case3.story4.title">Оперативность</span></p>
+          <p class="case-body is-set" data-i18n="case3.story4.body">Новость проходит путь от редакции<br>до пользователя практически мгновенно.</p>
+        </div></div>
+      </div>
+      <div class="case-block mt-step">
+        <div class="b-media"><span class="case-media" style="aspect-ratio: 1920 / 1080"><video src="assets/img/case-vk/story-5-reach.mp4" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="assets/img/case-vk/posters/story-5-reach.jpg" aria-label="Персонаж с телефоном у иглу"></video></span></div>
+        <div class="b-text"><div class="b-note">
+          <p class="case-label"><span class="case-num">05</span><span data-i18n="case3.story5.title">Универсальность</span></p>
+          <p class="case-body is-set" data-i18n="case3.story5.body">Разные герои и обстоятельства показывают<br>широту аудитории РИА Новости.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="solution" class="case-block mt-block">
+      <div class="b-media"><span class="case-media is-alpha" style="aspect-ratio: 2040 / 934"><picture><source srcset="assets/img/case-vk/three-formats.avif" type="image/avif"><source srcset="assets/img/case-vk/three-formats.webp" type="image/webp"><img src="assets/img/case-vk/three-formats.webp" alt="Один сюжет в трёх форматах: 16:9, 1:1 и 9:16" width="1860" height="852" loading="lazy" decoding="async"></picture></span></div>
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case3.nav.solution">Решение</span></p>
+        <p class="case-body is-set" data-i18n="case3.solution.body">Сначала действие, потом сообщение. Если ролик<br>начинается с&nbsp;логотипа и&nbsp;слогана, его считывают<br>как&nbsp;рекламу и&nbsp;листают дальше. Поэтому ролик<br>начинается с&nbsp;движения, а&nbsp;сообщение появляется,<br>когда зритель уже смотрит. Бренд при&nbsp;этом виден<br>с&nbsp;первого кадра: персонажи, синяя палитра и&nbsp;паттерн<br>называют РИА раньше логотипа.<br><br>Стиль узнают, пока он&nbsp;остаётся одинаковым.<br>Поэтому восемь новых персонажей нарисованы строго<br>в&nbsp;стилистике РИА: каждый укрепляет знакомый образ<br>бренда, а&nbsp;не&nbsp;создаёт новый.<br><br>Перестроить, а&nbsp;не&nbsp;обрезать.<br>Вертикаль&nbsp;— это&nbsp;не&nbsp;обрезанная горизонталь:<br>в&nbsp;9:16 у&nbsp;героя другой масштаб, у&nbsp;текста другое<br>место. Иначе на&nbsp;половине размещений главное<br>уходило бы&nbsp;за&nbsp;край.</p>
+      </div></div>
+    </section>
+
+    <section id="result" class="case-block mt-block">
+      <div class="b-text"><div class="b-note">
+        <p class="case-label"><span data-i18n="case3.nav.result">Результат</span></p>
+        <p class="case-body is-set" data-i18n="case3.result.lede">Креативы, собранные за девять дней,<br>работали три квартала.</p><ul class="case-body metrics" data-i18n="case3.result.metrics"><li>16&nbsp;355 новых подписчиков сообщества РИА Новости,<br>больше 5&nbsp;400 за квартал</li><li>около 80&nbsp;₽ за подписчика</li><li>22% переходов закончились подпиской</li><li>CTR 0,9%</li><li>охват 2,75&nbsp;млн, 8,26&nbsp;млн показов, 74&nbsp;тыс. переходов</li><li>CPC 17,6&nbsp;₽, CPM 158&nbsp;₽</li></ul><p class="case-body is-set" data-i18n="case3.result.outro">Кампания шла ещё со старым паттерном.<br>Позже я его пересобрал:<br>кейс «Новая <span class="nowrap">визуал-система</span> РИА Новости».</p>
+      </div></div>
+    </section>
+   
+  </div>
+
+  <nav class="chips" aria-label="РИА × ВКонтакте">
+    <a class="chip" href="#context" data-i18n="case3.nav.context">Контекст</a>
+    <a class="chip" href="#problem" data-i18n="case3.nav.problem">Проблема</a>
+    <a class="chip" href="#process" data-i18n="case3.nav.process">Процесс</a>
+    <a class="chip" href="#solution" data-i18n="case3.nav.solution">Решение</a>
+    <a class="chip" href="#result" data-i18n="case3.nav.result">Результат</a>
+  </nav>
+
+  <section class="end">
+    <div class="end-row">
+      <a class="end-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a>
+      <a class="end-next" href="case-mosmech.html"><span class="end-kv" aria-hidden="true" style="background-image: url(assets/img/shared/row-mosmech.webp); background-position: 62% 50%"></span><span class="end-label" data-i18n="case3.next">Следующий</span><span class="end-title"><span class="end-name" data-i18n="case3.next.title">Московский меч,<br>столичный андеграунд бренд</span><svg class="end-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="end-contact" id="contact">
+      <p class="end-lede" data-i18n="end.lede">Есть проект, идея или&nbsp;просто вопрос&nbsp;— пишите, всегда на&nbsp;связи.</p>
+      <div class="end-pills">
+        <a class="btn btn-fill end-pill" href="https://t.me/minh_work" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Telegram</span></a>
+        <a class="btn btn-gray end-pill" href="mailto:alexandrminh@yandex.ru"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>alexandrminh@yandex.ru</span></a>
+        <a class="btn btn-gray end-pill" href="assets/cv/alexandr-minh-cv-ru.pdf" target="_blank" rel="noopener" data-cv><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="resume.title">CV</span></a>
+        <a class="end-round" href="https://dprofile.ru/alexandr_minh" target="_blank" rel="noopener" aria-label="Dprofile"><svg aria-hidden="true"><use href="#i-dprofile"/></svg></a>
+        <a class="end-round" href="https://www.instagram.com/alexandr_minh?stkn=ODU0OWRyNWN0ZDd2&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-camera"/></svg></a>
+        <a class="end-round" href="https://www.linkedin.com/in/alexandr-minh-91b0113b8/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+      </div>
+    </div>
+    <footer class="end-foot"><span>©2026 Alexandr Minh</span><a href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span class="tc" data-i18n="menu.projects">Проекты</span></a></footer>
+  </section>
+</main>
+
+<script src="assets/js/ios.js"></script>
+</body>
+</html>
