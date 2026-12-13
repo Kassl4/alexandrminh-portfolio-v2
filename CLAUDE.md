@@ -3,8 +3,8 @@
 Отдельный проект: тот же материал, что на alexandrminh.com, но другая подача.
 Статический HTML без сборки — открывается и двойным кликом по `index.html`.
 С 14.12.2026 (по просьбе автора — чтобы делиться ссылкой) выложен отдельно от основного сайта:
-открытый репозиторий GitHub `Kassl4/alexandrminh-portfolio-v2` (ветка `master`) → свой проект Vercel
-→ адрес *.vercel.app. Каждый пуш в `master` сразу выкладывается — пушить только по просьбе автора.
+открытый репозиторий GitHub `Kassl4/alexandrminh-portfolio-v2` (ветка `master`) → проект Vercel
+`alexandrminh-v2` (команда AlexandrMinh, Hobby) → https://alexandrminh-v2.vercel.app Каждый пуш в `master` сразу выкладывается — пушить только по просьбе автора.
 С `Kassl4/alexandrminh-portfolio` (alexandrminh.com) никак не связан и туда ничего не пушится.
 Скрыт от поиска: `<meta name="robots" content="noindex">` на всех страницах и заголовок
 `X-Robots-Tag: noindex` в `vercel.json` — снять при переезде на основной домен.
