@@ -303,6 +303,8 @@ a.row:active, a.row.is-pressed { background: var(--fill-2); }
 @media (hover: hover) {
   .card:hover .card-media video, .card:hover .card-media img { transform: scale(calc(var(--zoom, 1) * 1.03)); }
 }
+/* на телефоне подпись под заголовком занимала полкадра — остаётся только заголовок (по просьбе автора) */
+@media (max-width: 600px) { .card-sub { display: none; } }
 
 /* ==================================================================
    ГЛАВНАЯ
@@ -359,7 +361,7 @@ a.row:active, a.row.is-pressed { background: var(--fill-2); }
   transition: opacity .35s var(--ease), transform .6s var(--ease); }
 .win-kv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,.55)); }
 .win-big { font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .35s var(--ease); }
-.win-txt { font-size: 12px; line-height: 16px; color: var(--label-2); transition: color .35s var(--ease); }
+.win-txt { font-size: 12px; line-height: 16px; color: var(--label-2); text-wrap: balance; transition: color .35s var(--ease); }   /* строки поровну: в узкой плитке не остаётся одно слово */
 @media (hover: hover) {
   .win:hover { transform: translateY(-6px); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .35); }
   .win:hover:active { transform: translateY(-6px) scale(.97); }
@@ -464,6 +466,9 @@ body.case { background: var(--bg-article); --page: var(--bg-article); }
 .case-label { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
 .case-label.is-plain { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--label-2); }
 .case-num { color: var(--tint); font-variant-numeric: tabular-nums; margin-right: .3em; }
+/* абзацы без одинокого слова в последней строке; типограф в ios.js склеивает хвост и там, где text-wrap: pretty нет */
+p, li, figcaption { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
 .case-body { font-size: 19px; line-height: 28px; letter-spacing: -.012em; }
 .case-body b, .case-body strong { font-weight: 600; }
 .case-body.is-muted { color: var(--label-2); }

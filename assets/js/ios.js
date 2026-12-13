@@ -40,6 +40,73 @@
     if (FMT[kind]) el.innerHTML = FMT[kind](el.innerHTML);
   }
 
+  /* --- типограф (по просьбе автора, 14.12.2026): предлоги, союзы, частицы, тире и числа
+     не отрываются от соседнего слова, а последнее слово абзаца не остаётся на строке одно.
+     Тексты в i18n.js не меняются: неразрывные пробелы ставятся в DOM после подстановки языка. */
+  var NB = ' ';
+  var SHORT_RU = 'в|во|и|с|со|к|ко|о|об|обо|у|а|я|на|по|за|от|до|не|ни|из|изо|для|без|под|над|при|про|что|как|но|или|то|он|мы|их|это|все|всё|так|уже|ещё|еще';
+  var SHORT_EN = 'a|an|the|i|of|to|in|on|at|by|or|and|for';
+  var RE_SHORT = new RegExp('(^|[\\s\\u00A0(«„"\'])(' + SHORT_RU + '|' + SHORT_EN + ')[ \\t\\n\\r]+(?=\\S)', 'gi');
+  var RE_PART = /[ \t\n\r]+(же|ли|ль|бы|б|ж)(?=[\s .,!?:;…»)]|$)/gi;
+  var RE_DASH = /[ \t\n\r]+([—–])(?=[\s ])/g;
+  var RE_THOUS = /(\d)[ \t\n\r]+(?=\d{3}(?!\d))/g;
+  var RE_NUM = /(\d)[ \t\n\r]+(?=[^\s \d—–-])/g;
+  var TYPO_SKIP = /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|SVG|USE)$/;
+  var TYPO_TAIL = '.case-body, .b-note > .case-cap, .case-label, .art-title, .card-title, .card-sub, .row-title, .row-sub, .end-name, .end-lede, .outro-title, .outro-sub, .win-txt, [data-lede="bio"], main p, main li, main figcaption';
+  function typoText(t) {
+    var v = t.nodeValue, o = v;
+    // два прохода: в «и в доме» левый пробел второго предлога съеден первым совпадением
+    v = v.replace(RE_SHORT, '$1$2' + NB).replace(RE_SHORT, '$1$2' + NB)
+      .replace(RE_PART, NB + '$1').replace(RE_DASH, NB + '$1')
+      .replace(RE_THOUS, '$1' + NB).replace(RE_NUM, '$1' + NB);
+    if (v !== o) t.nodeValue = v;
+  }
+  function typoTail(block) {
+    if (block.querySelector(TYPO_TAIL)) return;   // только «листовые» блоки — иначе хвост склеится дважды
+    if (block.clientWidth < 240) return;          // в узких плитках склеенная пара не помещается в строку
+    // абзац делят <br> и блоки .fmt — у каждого куска свой хвост
+    var ends = [], last = null, n;
+    var w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1) {
+        if ((n.tagName === 'BR' || n.classList.contains('fmt')) && last) { ends.push(last); last = null; }
+        continue;
+      }
+      if (/[^ \t\n\r]/.test(n.nodeValue)) last = n;
+    }
+    if (last) ends.push(last);
+    // склеенная пара не должна занимать больше ~80% строки — иначе в крупном или узком наборе она вылезет
+    var room = block.clientWidth * 0.8 / (parseFloat(getComputedStyle(block).fontSize) * 0.55);
+    ends.forEach(function (t) {
+      var m = /([^ \t\n\r]*)([ \t\n\r]+)([^ \t\n\r]+)[ \t\n\r]*$/.exec(t.nodeValue);
+      if (!m) return;
+      var glue = m[1].length + 1 + m[3].length <= room;
+      var tail = glue ? m[1] + NB + m[3] : m[3];
+      var head = t.nodeValue.slice(0, m.index) + (glue ? '' : m[1] + m[2]);
+      if (tail.indexOf('-') < 0) { t.nodeValue = head + tail; return; }
+      // по дефису браузер переносит и внутри неразрывной пары («Telegram-|канале») — хвост держит nowrap
+      var span = document.createElement('span');
+      span.className = 'nowrap';
+      span.textContent = tail;
+      t.nodeValue = head;
+      t.parentNode.insertBefore(span, t.nextSibling);
+    });
+  }
+  function typograph() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (t) {
+        for (var e = t.parentNode; e && e !== document.body; e = e.parentNode) {
+          if (TYPO_SKIP.test(e.nodeName.toUpperCase())) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var list = [], t;
+    while ((t = w.nextNode())) list.push(t);
+    list.forEach(typoText);
+    $$(TYPO_TAIL).forEach(typoTail);
+  }
+
   /* --- hero.lede на главной: роль встаёт под имя, описание — в карточку --- */
   function splitLede(html) {
     var box = document.createElement('div');
@@ -75,6 +142,7 @@
     if (tk && d[tk]) document.title = String(d[tk]).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
     $$('[data-cv]').forEach(function (a) { a.href = CV[l]; });
     $$('[data-lang-code]').forEach(function (el) { el.textContent = l.toUpperCase(); });
+    typograph();
     $$('.segmented[data-lang-seg]').forEach(function (s) {
       s.setAttribute('data-on', l === 'en' ? '1' : '0');
       $$('button', s).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
