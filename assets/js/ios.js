@@ -395,6 +395,52 @@
     });
   }
 
+  /* --- «Солянка»: нажатие открывает работу на весь экран; листать — стрелками или пальцем,
+     закрыть — крестиком, Esc, нажатием мимо кадра или смахиванием вниз --- */
+  function bindViewer() {
+    var dlg = $('.viewer'), opens = $$('.pg-open');
+    if (!dlg || !opens.length || !dlg.showModal) return;
+    var stage = $('.viewer-stage', dlg), cap = $('.viewer-cap', dlg), cur = 0, sx = null, sy = 0;
+    function show(i) {
+      cur = (i + opens.length) % opens.length;
+      var b = opens[cur], box = document.createElement('div'), m = b.firstElementChild.cloneNode(true);
+      box.style.setProperty('--r', getComputedStyle(b).getPropertyValue('--r'));
+      box.appendChild(m);
+      stage.textContent = '';
+      stage.appendChild(box);
+      cap.textContent = document.getElementById(b.getAttribute('aria-labelledby')).textContent;
+      if (m.tagName === 'VIDEO') {
+        m.muted = true; m.preload = 'auto';
+        if (reduced) m.controls = true;
+        else { var p = m.play(); if (p && p.catch) p.catch(function () { m.controls = true; }); }
+      }
+    }
+    opens.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i); dlg.showModal(); root.style.overflow = 'hidden'; });
+    });
+    dlg.addEventListener('close', function () { stage.textContent = ''; root.style.overflow = ''; });
+    dlg.addEventListener('click', function (e) {
+      if (e.target.closest('.viewer-prev')) show(cur - 1);
+      else if (e.target.closest('.viewer-next')) show(cur + 1);
+      else if (e.target.closest('.viewer-close') || !e.target.closest('.viewer-stage > *')) dlg.close();
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    dlg.addEventListener('touchstart', function (e) {
+      sx = e.touches.length === 1 ? e.touches[0].clientX : null;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    dlg.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      else if (dy > 90) dlg.close();
+    }, { passive: true });
+  }
+
   function init() {
     applyLang(lang());
     syncTheme();
@@ -411,6 +457,7 @@
     bindChips();
     bindModels();
     bindCompare();
+    bindViewer();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
