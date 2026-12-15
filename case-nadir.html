@@ -10,9 +10,11 @@
   // тема до отрисовки: выбор пользователя, иначе — как в системе
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('v2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
 </script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- иконка — хромированная эмблема автора (14.12.2026) на чёрном диске по её контуру; ?v=2 — сбросить кэш старой -->
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/css/ios.css">
 <script src="assets/js/i18n.js"></script>
 </head>
