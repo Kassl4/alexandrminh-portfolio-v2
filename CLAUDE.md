@@ -28,7 +28,7 @@ assets/js/i18n.js   все тексты сайта RU/EN: window.I18N.ru['клю
                     копия словаря основного сайта + ключи v2.*
 assets/js/ios.js    язык, тема, ролики, панель, полоса разделов, 3D-модель,
                     сравнение «тогда / сейчас», ролики с прозрачностью
-assets/cv/          резюме PDF RU/EN, копия из ../portfolio/assets/cv
+assets/cv/          резюме PDF: EN — копия из ../portfolio/assets/cv; RU — новое, от автора (15.12.2026)
 index.html          главная
 case-*.html         семь кейсов: ria, rossiya, vk, mosmech, nadir, geometrium, banners
 _archive/2026-12-02-mockup/  прежняя главная по макету Frame 2087327073 (моно, #111/#FFF)
