@@ -91,7 +91,7 @@ window.I18N = {
     'project.sword.tags': 'БРЕНДИНГ/<br>3D/СТРИТВИР',
     'project.nadir.title': 'Nadir Watches,<br>ролик дайверской линейки',
     'project.nadir.tags': 'CGI/B2C/<br>ПРОДУКТОВЫЙ РОЛИК',
-    'project.geometrium.title': 'Geometrium,<br>контент для LED-пилона на&nbsp;АРХ Москва 2024',
+    'project.geometrium.title': 'Geometrium,<br>контент для <span class="nowrap">LED-пилона</span> на&nbsp;АРХ Москва 2024',
     'project.geometrium.tags': 'DOOH/MOTION/<br>ВЫСТАВКА/B2B',
     'project.wip': 'В процессе',
     'pg.emorbita': 'Logo em orbita',

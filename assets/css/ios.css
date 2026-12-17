@@ -58,7 +58,7 @@
 
   /* сетка */
   --side: 360px;
-  --feed: 760px;
+  --feed: clamp(760px, (100svh - 168px) * 1.35, 1120px);   /* на высоком экране лента шире — карточка растёт целиком */
   --gap: 40px;
   --pad: 24px;
   --text: 720px;      /* колонка текста в кейсе */
@@ -307,10 +307,13 @@ a.row:active, a.row.is-pressed { background: var(--fill-2); }
 @media (max-width: 600px) { .card-sub { display: none; } }
 /* карточка «Солянка»: стена превью из двух лент, которые едут навстречу */
 .card-title .tc { display: inline-block; }
-.card-mix .card-media { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; background: #111; }
+.card-mix .card-media { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 6px; background: #111; }
 .mix-row { display: flex; width: max-content; min-height: 0; animation: mix 60s linear infinite; }
-.mix-row.is-back { animation-direction: reverse; opacity: .72; }   /* нижняя — тише: по ней идёт надпись */
+.mix-row.is-wide { animation-duration: 75s; animation-direction: reverse; }
+@media (max-width: 960px) { .mix-row.is-wide { display: none; } }
+.mix-row.is-back { animation-direction: normal; opacity: .72; }   /* нижняя — тише: по ней идёт надпись */
 .card-mix .mix-row img { flex: none; width: auto; height: 100%; margin-right: 6px; border-radius: 4px; transform: none; }
+@media (max-width: 960px) { .mix-row.is-back { animation-direction: reverse; } }   /* лент две — едут навстречу */
 @keyframes mix { to { transform: translateX(-50%); } }
 @media (max-width: 600px) { .card-mix .card-sub { display: block; } }   /* одна короткая строка — без неё непонятно, что внутри */
 
@@ -387,7 +390,15 @@ a.row:active, a.row.is-pressed { background: var(--fill-2); }
 .theme-pick > svg { width: 18px; height: 18px; flex: none; }
 
 .feed { display: grid; gap: 20px; min-width: 0; }   /* без заголовка «Проекты»: первая карточка — вровень с профилем */
-.feed .card-media { aspect-ratio: 51 / 20; }   /* все превью проектов — один кадр 2,55:1 */
+/* кадр 27:20, но не выше экрана без 168 px: поле 24, промежуток 20 и ~124 px следующей карточки —
+   первая видна целиком, вторая выглядывает (17.12.2026, по просьбе автора; было 2,55:1) */
+.feed .card-media { aspect-ratio: 27 / 20; max-height: max(420px, 100svh - 168px); }
+@media (min-width: 961px) {
+  .feed .card-over::before { height: 58%; }
+  .feed .card-text { left: 28px; right: 28px; bottom: 24px; gap: 6px; }
+  .feed .card-title { font-size: 30px; line-height: 36px; }
+  .feed .card-sub { max-width: 600px; font-size: 17px; line-height: 23px; }
+}
 
 /* ------------------------------------------------------------------
    Главная: ноутбук поуже и телефон
@@ -409,7 +420,7 @@ a.row:active, a.row.is-pressed { background: var(--fill-2); }
   .controls { display: none; }
   .feed { margin-top: 36px; gap: 16px; }
   /* на телефоне в 2,55:1 текст на кадре не помещается — кадр выше */
-  .feed .card-media { aspect-ratio: 16 / 10; }
+  .feed .card-media { aspect-ratio: 16 / 10; max-height: none; }
   .card-text { left: 16px; right: 16px; bottom: 14px; }
   .card-title { font-size: 20px; line-height: 25px; }
   .card-sub { -webkit-line-clamp: 3; }
